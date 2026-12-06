@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://peace-qr.github.io/sitemap.xml

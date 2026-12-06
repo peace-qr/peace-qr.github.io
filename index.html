@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PEACE QR 2.0 — QR로 돌아가는 우리 교실</title>
+<meta name="description" content="학생이 자기 QR을 대기만 하면 출결·제출물·활동이 기록되는 교실 운영 앱. 회원 가입 없이, 데이터는 내 기기 안에. iPad · iPhone">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="canonical" href="https://peace-qr.github.io/">
+<link rel="alternate" hreflang="ko" href="https://peace-qr.github.io/"><link rel="alternate" hreflang="ja" href="https://peace-qr.github.io/ja/"><link rel="alternate" hreflang="en" href="https://peace-qr.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://peace-qr.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PEACE QR">
+<meta property="og:title" content="PEACE QR 2.0 — QR로 돌아가는 우리 교실">
+<meta property="og:description" content="학생이 자기 QR을 대기만 하면 출결·제출물·활동이 기록되는 교실 운영 앱. 회원 가입 없이, 데이터는 내 기기 안에. iPad · iPhone">
+<meta property="og:url" content="https://peace-qr.github.io/">
+<meta property="og:image" content="https://peace-qr.github.io/assets/img/og_ko.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=b99e6335">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PEACE QR", "operatingSystem": "iPadOS, iOS", "applicationCategory": "EducationalApplication", "description": "학생이 자기 QR을 대기만 하면 출결·제출물·활동이 기록되는 교실 운영 앱. 회원 가입 없이, 데이터는 내 기기 안에. iPad · iPhone", "inLanguage": ["ko", "ja", "en"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "회원 가입이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 앱을 설치하면 바로 쓸 수 있습니다."}}, {"@type": "Question", "name": "학생 이름이 어딘가로 보내지나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. PEACE QR은 자체 서버가 없습니다. iCloud 동기화를 켠 경우에만 내 Apple 계정의 기기끼리 맞춰집니다."}}, {"@type": "Question", "name": "QR 스캐너가 꼭 있어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 설정 → 시스템 → 화면과 스캔에서 QR 터치와 카메라 스캔을 켜면 iPad 카메라로 읽을 수 있습니다. 스캔 화면에서 학생 번호를 눌러도 됩니다."}}, {"@type": "Question", "name": "여러 반을 맡고 있어요.", "acceptedAnswer": {"@type": "Answer", "text": "반마다 교실을 따로 만들 수 있습니다. 학생·제출물·기록과 운영 단계가 교실마다 따로 저장됩니다."}}, {"@type": "Question", "name": "iPhone에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone은 열람 기기로 교실과 기록을 확인합니다. 데이터를 바꾸는 관리는 iPad에서 합니다. (iCloud 동기화, Pro)"}}, {"@type": "Question", "name": "다른 반 학생이 QR을 잘못 찍으면요?", "acceptedAnswer": {"@type": "Answer", "text": "QR마다 교실 코드가 들어 있어, 다른 교실의 QR은 처리되지 않습니다."}}, {"@type": "Question", "name": "학생이 QR 카드를 잃어버리면요?", "acceptedAnswer": {"@type": "Answer", "text": "QR 인쇄 → 맞춤 QR에서 그 학생만 골라 다시 뽑으면 됩니다."}}, {"@type": "Question", "name": "기기를 바꾸면 데이터는요?", "acceptedAnswer": {"@type": "Answer", "text": "설정의 백업에서 백업 파일을 만들고, 새 기기에서 그 파일로 복원할 수 있습니다."}}, {"@type": "Question", "name": "Pro 구독이 끝나면요?", "acceptedAnswer": {"@type": "Answer", "text": "Basic으로 돌아가며, 교실 기록은 그대로 남습니다."}}, {"@type": "Question", "name": "구독은 어떻게 해지하나요?", "acceptedAnswer": {"@type": "Answer", "text": "기기 설정의 Apple 계정 → 구독에서 해지할 수 있습니다."}}]}</script>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="PEACE QR">
+  <div class="nav-in">
+    <a class="brand" href="#top"><img src="assets/img/themes/AppIcon.webp" alt="" width="28" height="28"><span>PEACE QR</span></a>
+    <div class="nav-links" id="navLinks"><a href="#menu">교실</a><a href="#day">하루</a><a href="#stages">운영 단계</a><a href="#peace">피스 캐릭터</a><a href="#pricing">요금</a><a href="#faq">질문</a></div>
+    <div class="lang" aria-label="Language"><a href="" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한</a><a href="ja/" hreflang="ja" lang="ja" data-lang="ja">日</a><a href="en/" hreflang="en" lang="en" data-lang="en">EN</a></div>
+    <span class="nav-get soon" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span>App Store</span></span>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <p class="eyebrow">교실 운영 앱 · iPad · iPhone</p>
+  <h1>QR로 돌아가는<br><em>우리 교실</em></h1>
+  <p class="lead">학생이 자기 QR을 대기만 하면 출결·제출물·활동이 기록됩니다. 회원 가입 없이, 데이터는 내 기기 안에.</p>
+  <div class="cta"><span class="btn-store soon" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span>App Store 출시 예정</span></span><a class="btn-ghost" href="#menu">둘러보기</a></div>
+  <div class="hero-stage">
+    <div class="ipad" id="heroPad"><img class="screen" src="assets/img/screens/ko_ipad_home.webp" alt="" width="1800" height="1350" fetchpriority="high"></div>
+    <div class="chips" aria-hidden="true"><div class="chip chip1"><span class="dot"></span>김서연의 제출을 처리했습니다.</div><div class="chip chip2"><span class="dot"></span>랜덤 학생 · 안도윤</div><div class="chip chip3"><span class="dot"></span>감사 QR · +5 피스</div></div>
+  </div>
+  <ul class="trust"><li>회원 가입 없음</li><li>자체 서버 없음</li><li>iPad · iPhone</li><li>한국어 · 日本語 · English</li><li>Basic 무료</li></ul>
+</header>
+
+<section class="sec" id="menu">
+  <div class="sec-head reveal"><p class="eyebrow">홈 화면</p><h2>교실 사물이<br>곧 <em>메뉴</em>입니다.</h2><p class="sub">설명서를 읽지 않아도 어디를 눌러야 할지 압니다. 칠판, 프린터, 교실 문까지 하나하나가 기능으로 이어집니다.</p></div>
+  <div class="room reveal">
+    <div class="ipad"><img class="screen" src="assets/img/screens/ko_ipad_home.webp" alt="" loading="lazy" width="1800" height="1350"><div class="spots"><button class="spot" data-k="scan" style="left:17.6%;top:43.7%;width:16.5%;height:13.9%" aria-label="스캔"></button><button class="spot" data-k="board" style="left:36.6%;top:40.4%;width:36.2%;height:16.9%" aria-label="칠판"></button><button class="spot" data-k="student" style="left:36.6%;top:33.8%;width:35.3%;height:5.6%" aria-label="학생"></button><button class="spot" data-k="sign" style="left:45.2%;top:23.5%;width:15.8%;height:7.2%" aria-label="교실 이름"></button><button class="spot" data-k="desk" style="left:25.8%;top:59.7%;width:21.2%;height:15.6%" aria-label="제출물"></button><button class="spot" data-k="printer" style="left:47.2%;top:61.8%;width:10.7%;height:13.5%" aria-label="인쇄"></button><button class="spot" data-k="group" style="left:58.1%;top:60.3%;width:16.7%;height:15.0%" aria-label="그룹"></button><button class="spot" data-k="door" style="left:76.0%;top:44.9%;width:6.7%;height:28.3%" aria-label="설정"></button></div></div>
+    <div class="spot-card" id="spotCard" aria-live="polite"><b id="spotName"></b><span id="spotDesc"></span></div>
+  </div>
+  <div class="spot-tabs reveal"><button class="spot-tab" data-k="scan">스캔</button><button class="spot-tab" data-k="board">칠판</button><button class="spot-tab" data-k="student">학생</button><button class="spot-tab" data-k="sign">교실 이름</button><button class="spot-tab" data-k="desk">제출물</button><button class="spot-tab" data-k="printer">인쇄</button><button class="spot-tab" data-k="group">그룹</button><button class="spot-tab" data-k="door">설정</button></div>
+</section>
+
+<section class="sec day" id="day">
+  <div class="sec-head reveal"><p class="eyebrow">선생님의 하루</p><h2>아침부터 하교까지,<br>QR 하나로.</h2><p class="sub">학생이 스스로 찍고, 선생님은 확인만. 하루의 흐름을 따라가 보세요.</p></div>
+  <div class="day-grid">
+    <div class="day-steps"><div class="day-step" data-i="0"><span class="day-time">08:40</span><h3>출결</h3><p>교사 QR → 출결 QR → 결석한 학생 QR → 완료 QR이면 끝. 결석한 학생은 랜덤 학생 추첨에서 자동으로 빠집니다.</p><img class="day-inline" src="assets/img/screens/ko_ipad_scan.webp" alt="" loading="lazy" width="1800" height="1350"></div><div class="day-step" data-i="1"><span class="day-time">10:15</span><h3>랜덤 학생</h3><p>발표할 학생을 공평하게 뽑습니다. 한 바퀴를 도는 동안 같은 학생은 다시 뽑히지 않습니다.</p><img class="day-inline" src="assets/img/screens/ko_ipad_random.webp" alt="" loading="lazy" width="1800" height="1350"></div><div class="day-step" data-i="2"><span class="day-time">12:50</span><h3>미완료 · 확인 필요</h3><p>학생이 자기 QR을 찍어 미완료 항목에 완료 요청을 보냅니다. 선생님은 확인하고 수락만 하면 됩니다.</p><img class="day-inline" src="assets/img/screens/ko_ipad_menu.webp" alt="" loading="lazy" width="1800" height="1350"></div><div class="day-step" data-i="3"><span class="day-time">15:30</span><h3>하루 끝</h3><p>하루 끝을 누르면 오늘의 회차가 마감되고, 활동은 학생별 포트폴리오에 차곡차곡 쌓입니다.</p><img class="day-inline" src="assets/img/screens/ko_ipad_home.webp" alt="" loading="lazy" width="1800" height="1350"></div></div>
+    <div class="day-sticky"><div class="ipad"><img class="screen on" data-i="0" src="assets/img/screens/ko_ipad_scan.webp" alt="" loading="lazy" width="1800" height="1350"><img class="screen" data-i="1" src="assets/img/screens/ko_ipad_random.webp" alt="" loading="lazy" width="1800" height="1350"><img class="screen" data-i="2" src="assets/img/screens/ko_ipad_menu.webp" alt="" loading="lazy" width="1800" height="1350"><img class="screen" data-i="3" src="assets/img/screens/ko_ipad_home.webp" alt="" loading="lazy" width="1800" height="1350"></div><div class="day-dots"><span data-i="0" class="on"></span><span data-i="1"></span><span data-i="2"></span><span data-i="3"></span></div></div>
+  </div>
+</section>
+
+<section class="dark" id="scan">
+  <div class="scan-grid">
+    <div class="reveal">
+      <p class="eyebrow">스캔</p><h2>명단에 체크하던 일,<br>이제 <em>삑</em> 한 번.</h2><p class="sub">제출물마다 QR을 붙여 두면, 스캔 한 번으로 누가 제출했는지 바로 확인할 수 있습니다.</p>
+      <ul class="ticks"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>iPad 카메라 또는 블루투스 QR 스캐너</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>다른 교실의 QR은 처리되지 않습니다</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>잘못 찍어도 관리 모드에서 바로잡기</li></ul>
+    </div>
+    <div class="scanner reveal" aria-hidden="true">
+      <div class="reader"><div class="reader-win"></div><div class="reader-led" id="led"></div></div>
+      <img class="card" id="card" src="assets/img/cards/ko_card1.webp" alt="">
+      <div class="toast" id="toast"></div>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="stages">
+  <div class="sec-head reveal"><p class="eyebrow">운영 단계</p><h2>필요한 만큼만<br><em>켜세요.</em></h2><p class="sub">Basic부터 시작해, 교실이 익숙해지면 한 단계씩 넓혀 갑니다. 단계는 교실마다 따로 정합니다.</p></div>
+  <div class="stages reveal"><button class="stage" style="--c:#f5c84b" data-i="0" aria-expanded="true"><span class="lv">STEP 1</span><span class="st-name">Basic</span><span class="one">출결과 제출을 QR로</span><span class="more" data-more="자세히" data-close="접기"></span></button><button class="stage" style="--c:#4cb36a" data-i="1" aria-expanded="false"><span class="lv">STEP 2</span><span class="st-name">+ 그룹<b class="pro">Pro</b></span><span class="one">역할과 팀을 QR로</span><span class="more" data-more="자세히" data-close="접기"></span></button><button class="stage" style="--c:#3d8bf0" data-i="2" aria-expanded="false"><span class="lv">STEP 3</span><span class="st-name">+ 피스<b class="pro">Pro</b></span><span class="one">칭찬을 피스로</span><span class="more" data-more="자세히" data-close="접기"></span></button><button class="stage" style="--c:#a35ee8" data-i="3" aria-expanded="false"><span class="lv">STEP 4</span><span class="st-name">+ 경제·성장<b class="pro">Pro</b></span><span class="one">교실이 레벨업</span><span class="more" data-more="자세히" data-close="접기"></span></button></div>
+  <div class="stage-details"><div class="stage-detail open" data-i="0" style="--c:#f5c84b"><p>제출물마다 QR을 붙여 두면, 스캔 한 번으로 누가 제출했는지 바로 확인할 수 있습니다. 명단을 보며 하나하나 체크하던 일, 이제 스마트하게 끝납니다.</p><div class="chips-row"><span>출결 QR</span><span>제출물</span><span>QR 인쇄</span><span>랜덤 학생</span><span>미완료</span><span>확인 필요</span><span>포트폴리오 QR</span></div></div><div class="stage-detail" data-i="1" style="--c:#4cb36a"><p>베이직이 익숙해지셨다면, 당번과 각자 맡은 역할도 QR로 관리할 수 있습니다. 역할을 마친 학생이 QR을 찍으면 바로 기록됩니다. 교실 운영이 하나씩 자동으로 돌아가기 시작합니다.</p><div class="chips-row"><span>역할</span><span>팀</span><span>추가 그룹</span><span>지원 QR</span><span>방송</span></div></div><div class="stage-detail" data-i="2" style="--c:#3d8bf0"><p>그룹까지 익숙해지셨다면, 칭찬을 피스로 전해 보는 건 어떨까요? 피스는 이 교실에서 쓰는 포인트 단위입니다. 기본 감사 QR 외에도 칭찬, 주의, 이벤트 등 여러 상황에 쓸 QR을 직접 만들 수 있습니다. 쌓이는 피스가 눈에 보이니, 열심히 한 학생에게 보상이 돌아갑니다.</p><div class="chips-row"><span>감사 QR</span><span>추가 QR</span><span>마스터 관리 모드</span></div></div><div class="stage-detail" data-i="3" style="--c:#a35ee8"><p>피스까지 모두 경험하셨다면, 이제 마지막 단계로 넘어갈 차례입니다. 피스를 벌고, 쓰고, 보험을 들고, 대결도 하는 작은 사회가 자동으로 돌아갑니다. 함께 쌓은 활동만큼 교실이 레벨업하는 모습을 지켜볼 수 있습니다.</p><div class="chips-row"><span>교실 패널</span><span>레벨 보상</span><span>성장 미션</span><span>공동 예산</span><span>세금</span><span>대결 QR</span><span>자동 급여</span><span>팔레트</span><span>랜덤 알 생성 QR</span><span>피스 캐릭터</span><span>밥 QR</span><span>보험 QR</span><span>폭발 패널티</span></div></div></div>
+</section>
+
+<section class="sec" id="peace">
+  <div class="pc-grid">
+    <div class="reveal">
+      <p class="eyebrow">Pro · 4단계 경제·성장</p><h2>알에서 시작해<br><em>Lv.7</em>까지.</h2><p class="sub">학생은 모은 피스로 랜덤 알을 사고, 밥 QR로 하루 한 끼씩 키웁니다. Lv.7까지 키운 캐릭터는 도감에 남고, 새 알에 다시 도전할 수 있습니다.</p>
+      <div class="rules"><div class="rule"><b>랜덤 알</b><span>학생 QR → 소비 QR → 피스 캐릭터 → 랜덤 알 생성. 10피스로 알 하나가 랜덤으로 생깁니다.</span></div><div class="rule"><b>밥 QR</b><span>1피스로 하루 한 끼. 그날 「제출 후 피스 활동」 제출물을 모두 내야 밥으로 인정됩니다.</span></div><div class="rule"><b>보험</b><span>4일 연속 밥을 못 먹으면 캐릭터가 사라집니다. 보험 QR로 지킬 수 있습니다.</span></div><div class="rule"><b>활동 보너스</b><span>역할·팀·추가 그룹을 마치면, 앞서 완성한 캐릭터 수만큼 피스를 더 받습니다 (최대 +4).</span></div></div>
+    </div>
+    <div class="pet-card reveal">
+      <div class="pet-stage"><div class="pet" id="pet" role="img"></div><div class="pet-shadow"></div></div>
+      <div class="pet-name"><b id="petName"></b><span id="petTitle"></span></div>
+      <div class="pet-bar"><input type="range" id="petLv" min="1" max="7" value="1" step="1" aria-label="Lv"><div class="pet-ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></div>
+      <div class="pet-meta"><span id="petMeals"></span><button class="btn-ghost sm" id="petHatch">다른 알 부화</button></div>
+    </div>
+  </div>
+  <p class="wall-cap reveal">학생마다 다른 캐릭터를 만납니다.</p>
+  <div class="wall" id="wall" aria-hidden="true"><div class="wall-row"></div><div class="wall-row rev"></div></div>
+  <div class="level reveal">
+    <div><p class="eyebrow">교실 레벨</p><h3>반 전체가 함께<br>Lv.100으로.</h3><p class="sub">역할·팀·제출·감사 같은 활동이 모두 교실 EXP가 됩니다. 인원 보정 덕분에 5명 교실도 30명 교실과 같은 속도로 자랍니다. 교실 Lv는 내려가지 않습니다.</p></div>
+    <div class="lv-track"><div class="lv-rail"><div class="lv-fill" id="lvFill"></div></div><div class="lv-badge" id="lvBadge">Lv.1</div><div class="mark" style="--p:20"><b>Lv.20</b><span>파랑 팔레트 · 1회 소멸방지 보험</span></div><div class="mark" style="--p:40"><b>Lv.40</b><span>EXP ×1.25 · 보라 팔레트 · 밥 1회 = 2회분 · 퇴화 보험</span></div><div class="mark" style="--p:60"><b>Lv.60</b><span>EXP ×1.5 · 갈색 팔레트</span></div><div class="mark" style="--p:80"><b>Lv.80</b><span>EXP ×1.75 · 빨강 팔레트 · 밥 1회 = 3회분 · 프리미엄 보험</span></div><div class="mark" style="--p:100"><b>Lv.100</b><span>EXP ×2 · 품색·검정 팔레트</span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="themes">
+  <div class="sec-head reveal"><p class="eyebrow">테마</p><h2>교사의 하루에서<br>가져온 <em>여덟 가지</em> 색.</h2><p class="sub">복사용지부터 포도당 충전까지, 빨강에서 보라까지 무지개 순서로 이어집니다. 앱 아이콘도 함께 바뀝니다.</p></div>
+  <div class="theme-box reveal" id="themeBox">
+    <img id="thIcon" src="assets/img/themes/AppIcon.webp" alt="" width="180" height="180">
+    <div class="th-text"><b id="thName">복사용지</b><span id="thLine">뽑아도 뽑아도, 또 필요해집니다.</span></div>
+    <div class="th-dots" role="group" aria-label="테마"><button class="th-dot on" data-i="0" style="--bg:#f8f6f0;--ac:#eb943d" aria-label="복사용지"></button><button class="th-dot" data-i="1" style="--bg:#5a1f2a;--ac:#f08594" aria-label="채점펜"></button><button class="th-dot" data-i="2" style="--bg:#e2a97c;--ac:#db7a4d" aria-label="퇴근 하늘"></button><button class="th-dot" data-i="3" style="--bg:#e6d090;--ac:#e0ad38" aria-label="형광펜"></button><button class="th-dot" data-i="4" style="--bg:#203326;--ac:#7ac794" aria-label="칠판"></button><button class="th-dot" data-i="5" style="--bg:#afcde3;--ac:#619ee0" aria-label="출근 하늘"></button><button class="th-dot" data-i="6" style="--bg:#1a233a;--ac:#94b8f5" aria-label="야근 하늘"></button><button class="th-dot" data-i="7" style="--bg:#3c2648;--ac:#c780e6" aria-label="포도당 충전"></button></div>
+  </div>
+</section>
+
+<section class="sec" id="print">
+  <div class="print-grid">
+    <div class="reveal"><p class="eyebrow">QR 인쇄</p><h2>출력하고, 자르고,<br>나눠 주면 끝.</h2><p class="sub">학생 QR 카드와 학생별 제출물 QR을 PDF로 만듭니다. 카드마다 번호·이름·교실이 들어가고, 점선을 따라 자르면 됩니다.</p>
+      <ul class="pr-list"><li><b>운영 QR</b><span>교사 QR, 감사 QR·추가 QR</span></li><li><b>학생 QR</b><span>학생 한 명마다 한 장</span></li><li><b>제출물 QR</b><span>학생별로, 제출물에 붙여서</span></li><li><b>맞춤 QR</b><span>필요한 것만 골라 수량까지</span></li></ul><p class="pr-sizes">소 · 중 · 대, 세 가지 크기</p></div>
+    <div class="paper reveal"><img src="assets/img/cards/ko_sheet.webp" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-head reveal"><p class="eyebrow">그 밖의 기능</p><h2>작은 것까지<br>교실에 맞췄습니다.</h2></div>
+  <div class="feats"><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>방송</h3><p>스캔 화면에 오늘의 안내와 교실 소식을 띄웁니다. 역할왕·감사왕 같은 순위도 보여 줄 수 있습니다.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg><h3>포트폴리오</h3><p>하루 끝마다 쌓인 학생별 제출·활동·피스 변화를 그래프로 봅니다.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>관리 보호</h3><p>학생이 스캔하는 동안에도 설정은 Face ID·Touch ID로 지킵니다.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><h3>카메라로도 스캔</h3><p>스캐너가 없어도 iPad 카메라로 읽습니다. 화면의 번호를 눌러도 됩니다.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v4h3l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><h3>소리</h3><p>버튼 소리와 QR 소리를 따로 맞춥니다. 화면을 보지 않아도 찍혔는지 압니다.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><h3>3개 언어</h3><p>한국어·일본어·영어. 기기 언어를 따르고, 앱만 따로 바꿀 수도 있습니다.</p></div></div>
+</section>
+
+<section class="soft" id="sync">
+  <div class="sync">
+    <div class="reveal"><p class="eyebrow">iCloud 동기화 · Pro</p><h2>iPad로 관리하고,<br>iPhone으로 확인.</h2><p class="sub">같은 Apple 계정의 기기끼리 같은 교실 데이터를 봅니다. 관리 기기 한 대에서 바꾼 내용이 iCloud를 거쳐 열람 기기로 전달됩니다.</p><div class="flow"><div><b>관리 기기</b><span>iPad 한 대</span></div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><div><b>iCloud</b><span>변경 내용 전달</span></div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><div><b>열람 기기</b><span>다른 iPad · iPhone</span></div></div></div>
+    <div class="phones reveal">
+      <div class="iphone"><img src="assets/img/screens/ko_iphone_home.webp" alt="" loading="lazy" width="506" height="1100"></div>
+      <div class="iphone up"><img src="assets/img/screens/ko_iphone_random.webp" alt="" loading="lazy" width="506" height="1100"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="privacy">
+  <div class="sec-head reveal"><p class="eyebrow">개인정보</p><h2>학생 정보는<br><em>선생님 기기</em>에.</h2></div>
+  <div class="pvs"><div class="pv reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><h3>회원 가입 없음</h3><p>계정을 만들 필요가 없습니다. 설치하면 바로 씁니다.</p></div><div class="pv reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/><path d="M3 3l18 18"/></svg><h3>자체 서버 없음</h3><p>PEACE QR은 학생 이름이나 기록을 모으는 서버가 없습니다. 데이터는 기본적으로 기기 안에만 있습니다.</p></div><div class="pv reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l3 3"/></svg><h3>교실 코드</h3><p>모든 QR에 영문 5자리 교실 코드가 들어가, 다른 교실의 QR을 읽어도 처리되지 않습니다. 두 교실의 코드가 우연히 같을 확률은 약 1,188만 분의 1.</p></div></div>
+  <p class="center reveal"><a class="link" href="https://obvious-potential-9fd.notion.site/42d8eaa28b8381229a2cf7baf13edd5a" target="_blank" rel="noopener">개인정보처리방침 읽기 →</a></p>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="sec-head reveal"><p class="eyebrow">요금</p><h2>Basic으로 충분히,<br>필요하면 Pro.</h2></div>
+  <div class="plans"><div class="plan reveal"><div class="plan-head"><h3>Basic</h3><span class="price">무료</span></div><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>출결·제출물·QR 스캔</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>QR 인쇄</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>랜덤 학생·미완료·확인 필요</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>포트폴리오</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>교실 여러 개</li></ul></div><div class="plan pro reveal"><div class="plan-head"><h3>Pro</h3><span class="price">월간 · 연간 구독</span></div><div class="trial">연간 구독은 처음 3개월 무료</div><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>+ 그룹 (역할·팀·방송)</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>+ 피스 (감사 QR·추가 QR)</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>+ 경제·성장 (피스 캐릭터·교실 레벨)</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>iCloud 동기화 (iPad·iPhone)</li></ul></div></div>
+  <p class="plan-note reveal">Pro가 끝나면 Basic으로 돌아가며, 교실 기록은 그대로 남습니다. 가격은 App Store에서 확인해 주세요.</p>
+</section>
+
+<section class="sec" id="start">
+  <div class="sec-head reveal"><p class="eyebrow">시작하기</p><h2>시작은<br>이렇게 간단합니다.</h2></div>
+  <ol class="steps"><li class="reveal"><span class="n">1</span><h3>교실 등록</h3><p>설정 → 교실에서 교실 이름과 교사 이름을 정합니다.</p></li><li class="reveal"><span class="n">2</span><h3>학생 등록</h3><p>학생 이름을 입력합니다. 별명이어도 괜찮습니다.</p></li><li class="reveal"><span class="n">3</span><h3>QR 인쇄</h3><p>학생 QR을 인쇄해 나눠 줍니다.</p></li><li class="reveal"><span class="n">4</span><h3>스캔</h3><p>스캔 화면을 열고 QR을 읽으면 끝입니다.</p></li></ol>
+  <p class="center muted reveal">처음 실행하면 사용 안내가 화면 위에서 한 단계씩 알려 줍니다.</p>
+  <div class="device reveal">
+    <div><p class="eyebrow">추천 기기 · 개발자가 쓰는 스캐너</p><h3>Tera HW0002</h3><p>블루투스로 iPad에 연결하면 학생이 QR을 대기만 해도 바로 읽힙니다. 앱의 설정 → 시스템 → 화면과 스캔에 연결 순서가 있습니다.</p></div>
+    <a class="btn-ghost" href="https://amzn.asia/d/04aS2gzU" target="_blank" rel="noopener">Amazon에서 보기</a>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="sec-head reveal"><h2>자주 묻는 질문</h2></div>
+  <div class="faq reveal"><details><summary>회원 가입이 필요한가요?</summary><p>아니요. 앱을 설치하면 바로 쓸 수 있습니다.</p></details><details><summary>학생 이름이 어딘가로 보내지나요?</summary><p>아니요. PEACE QR은 자체 서버가 없습니다. iCloud 동기화를 켠 경우에만 내 Apple 계정의 기기끼리 맞춰집니다.</p></details><details><summary>QR 스캐너가 꼭 있어야 하나요?</summary><p>아니요. 설정 → 시스템 → 화면과 스캔에서 QR 터치와 카메라 스캔을 켜면 iPad 카메라로 읽을 수 있습니다. 스캔 화면에서 학생 번호를 눌러도 됩니다.</p></details><details><summary>여러 반을 맡고 있어요.</summary><p>반마다 교실을 따로 만들 수 있습니다. 학생·제출물·기록과 운영 단계가 교실마다 따로 저장됩니다.</p></details><details><summary>iPhone에서도 쓸 수 있나요?</summary><p>iPhone은 열람 기기로 교실과 기록을 확인합니다. 데이터를 바꾸는 관리는 iPad에서 합니다. (iCloud 동기화, Pro)</p></details><details><summary>다른 반 학생이 QR을 잘못 찍으면요?</summary><p>QR마다 교실 코드가 들어 있어, 다른 교실의 QR은 처리되지 않습니다.</p></details><details><summary>학생이 QR 카드를 잃어버리면요?</summary><p>QR 인쇄 → 맞춤 QR에서 그 학생만 골라 다시 뽑으면 됩니다.</p></details><details><summary>기기를 바꾸면 데이터는요?</summary><p>설정의 백업에서 백업 파일을 만들고, 새 기기에서 그 파일로 복원할 수 있습니다.</p></details><details><summary>Pro 구독이 끝나면요?</summary><p>Basic으로 돌아가며, 교실 기록은 그대로 남습니다.</p></details><details><summary>구독은 어떻게 해지하나요?</summary><p>기기 설정의 Apple 계정 → 구독에서 해지할 수 있습니다.</p></details></div>
+</section>
+
+<section class="final reveal">
+  <div class="final-icons" aria-hidden="true"><img src="assets/img/themes/AppIcon.webp" alt="" loading="lazy"><img src="assets/img/themes/ThemeCherry.webp" alt="" loading="lazy"><img src="assets/img/themes/ThemeCream.webp" alt="" loading="lazy"><img src="assets/img/themes/ThemeIvory.webp" alt="" loading="lazy"><img src="assets/img/themes/ThemeChalk.webp" alt="" loading="lazy"><img src="assets/img/themes/ThemeSky.webp" alt="" loading="lazy"><img src="assets/img/themes/ThemeNight.webp" alt="" loading="lazy"><img src="assets/img/themes/ThemeLavender.webp" alt="" loading="lazy"></div>
+  <h2>오늘 교실에<br><em>평화</em>를 더해 보세요.</h2>
+  <p class="sub">선생님의 수고를 덜고, 아이들이 평화롭게 지낼 수 있도록.</p>
+  <span class="btn-store soon" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span>App Store 출시 예정</span></span>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand"><img src="assets/img/themes/AppIcon.webp" alt="" width="36" height="36"><div><b>PEACE QR</b><p>교실 운영 앱 · iPad · iPhone</p></div></div>
+    <div class="foot-links">
+      
+      <a href="https://www.youtube.com/@PEACEQR.Official" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/peaceqr.official/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://obvious-potential-9fd.notion.site/42d8eaa28b8381229a2cf7baf13edd5a" target="_blank" rel="noopener">개인정보처리방침</a>
+      <a href="#top">맨 위로 ↑</a>
+    </div>
+  </div>
+  <p class="copy">© 2026 PEACE QR · <a href="" lang="ko">한국어</a><a href="ja/" lang="ja">日本語</a><a href="en/" lang="en">English</a></p>
+</footer>
+
+<script>window.PAGE={"lang": "ko", "assets": "assets/", "spots": {"scan": ["스캔", "TV를 누르면 스캔 화면이 열립니다. 학생이 QR을 대면 바로 기록됩니다."], "board": ["칠판", "랜덤 학생·미완료·확인 필요를 칠판에서 바로 엽니다."], "student": ["학생", "손바닥 그림에서 학생을 등록하고 관리합니다. 별명이어도 괜찮습니다."], "sign": ["교실 이름", "반마다 교실을 만들고 이름을 붙입니다. 여러 반을 오가며 쓸 수 있습니다."], "desk": ["제출물", "교사 책상의 서류 더미에서 숙제·독서 기록 같은 제출물을 등록합니다."], "printer": ["인쇄", "학생·제출물 QR을 카드로 인쇄합니다. 크기와 배치를 고를 수 있습니다."], "group": ["그룹", "역할·팀·추가 그룹을 만들어 학생이 교실을 함께 운영합니다. (Pro)"], "door": ["설정", "교실 문을 열면 설정입니다. 교실·기능·시스템을 여기서 정합니다."]}, "scan": {"names": ["김서연", "나민준", "류하은", "박지호", "서예린"], "item": "숙제 프린트", "toast": "{n}의 제출을 처리했습니다.", "cards": ["assets/img/cards/ko_card1.webp", "assets/img/cards/ko_card2.webp", "assets/img/cards/ko_card3.webp", "assets/img/cards/ko_card4.webp", "assets/img/cards/ko_card5.webp"]}, "themes": [{"icon": "assets/img/themes/AppIcon.webp", "bg": "#f8f6f0", "ac": "#eb943d", "dark": 0, "name": "복사용지", "line": "뽑아도 뽑아도, 또 필요해집니다."}, {"icon": "assets/img/themes/ThemeCherry.webp", "bg": "#5a1f2a", "ac": "#f08594", "dark": 1, "name": "채점펜", "line": "오늘도 동그라미를 그려봅니다."}, {"icon": "assets/img/themes/ThemeCream.webp", "bg": "#e2a97c", "ac": "#db7a4d", "dark": 0, "name": "퇴근 하늘", "line": "오늘도 이 하늘을 볼 수 있기를."}, {"icon": "assets/img/themes/ThemeIvory.webp", "bg": "#e6d090", "ac": "#e0ad38", "dark": 0, "name": "형광펜", "line": "중요한 건 일단 칠하고 봅니다."}, {"icon": "assets/img/themes/ThemeChalk.webp", "bg": "#203326", "ac": "#7ac794", "dark": 1, "name": "칠판", "line": "지워도 지워도 다시 채워지는 곳."}, {"icon": "assets/img/themes/ThemeSky.webp", "bg": "#afcde3", "ac": "#619ee0", "dark": 0, "name": "출근 하늘", "line": "오늘도 새로운 하루가 시작됩니다."}, {"icon": "assets/img/themes/ThemeNight.webp", "bg": "#1a233a", "ac": "#94b8f5", "dark": 1, "name": "야근 하늘", "line": "퇴근 하늘을 놓치면 만날 수 있습니다. 푹 쉬세요."}, {"icon": "assets/img/themes/ThemeLavender.webp", "bg": "#3c2648", "ac": "#c780e6", "dark": 1, "name": "포도당 충전", "line": "선생님도 충전이 필요합니다. 오늘도 수고하셨어요."}], "pc": {"lv": "Lv.", "meals": "밥 누적 {n}회", "need": [0, 5, 15, 30, 50, 75, 105]}};</script>
+<script src="assets/main.js?v=b99e6335" defer></script>
+</body>
+</html>

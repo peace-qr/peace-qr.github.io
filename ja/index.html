@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PEACE QR 2.0 — QRで回る、みんなの教室</title>
+<meta name="description" content="生徒が自分のQRをかざすだけで、出欠・提出物・活動が記録される教室運営アプリ。アカウント不要、データは端末の中に。iPad · iPhone">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="canonical" href="https://peace-qr.github.io/ja/">
+<link rel="alternate" hreflang="ko" href="https://peace-qr.github.io/"><link rel="alternate" hreflang="ja" href="https://peace-qr.github.io/ja/"><link rel="alternate" hreflang="en" href="https://peace-qr.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://peace-qr.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PEACE QR">
+<meta property="og:title" content="PEACE QR 2.0 — QRで回る、みんなの教室">
+<meta property="og:description" content="生徒が自分のQRをかざすだけで、出欠・提出物・活動が記録される教室運営アプリ。アカウント不要、データは端末の中に。iPad · iPhone">
+<meta property="og:url" content="https://peace-qr.github.io/ja/">
+<meta property="og:image" content="https://peace-qr.github.io/assets/img/og_ja.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css?v=b99e6335">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PEACE QR", "operatingSystem": "iPadOS, iOS", "applicationCategory": "EducationalApplication", "description": "生徒が自分のQRをかざすだけで、出欠・提出物・活動が記録される教室運営アプリ。アカウント不要、データは端末の中に。iPad · iPhone", "inLanguage": ["ko", "ja", "en"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "会員登録は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。インストールしてすぐに使えます。"}}, {"@type": "Question", "name": "生徒の名前がどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。PEACE QRは独自のサーバーを持ちません。iCloud同期をオンにした場合のみ、自分のAppleアカウントの端末間で同期されます。"}}, {"@type": "Question", "name": "QRスキャナーは必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。設定 → システム → 画面とスキャンでQRタッチとカメラスキャンをオンにすると、iPadのカメラで読み取れます。スキャン画面で生徒の番号を押すこともできます。"}}, {"@type": "Question", "name": "複数のクラスを担当しています。", "acceptedAnswer": {"@type": "Answer", "text": "クラスごとに教室を作れます。生徒・提出物・記録と運営段階は、教室ごとに別々に保存されます。"}}, {"@type": "Question", "name": "iPhoneでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "iPhoneは閲覧端末として教室と記録を確認できます。データを変更する管理はiPadで行います。（iCloud同期、Pro）"}}, {"@type": "Question", "name": "別のクラスの生徒がQRを読んだら？", "acceptedAnswer": {"@type": "Answer", "text": "QRには教室コードが入っているので、別の教室のQRは処理されません。"}}, {"@type": "Question", "name": "生徒がQRカードをなくしたら？", "acceptedAnswer": {"@type": "Answer", "text": "QR印刷 → カスタムQRで、その生徒だけを選んで印刷し直せます。"}}, {"@type": "Question", "name": "端末を買い替えたら？", "acceptedAnswer": {"@type": "Answer", "text": "設定のバックアップでバックアップファイルを作り、新しい端末でそのファイルから復元できます。"}}, {"@type": "Question", "name": "Proの期限が切れたら？", "acceptedAnswer": {"@type": "Answer", "text": "Basicに戻り、教室の記録は残ります。"}}, {"@type": "Question", "name": "サブスクリプションの解約は？", "acceptedAnswer": {"@type": "Answer", "text": "端末の設定のAppleアカウント → サブスクリプションから解約できます。"}}]}</script>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="PEACE QR">
+  <div class="nav-in">
+    <a class="brand" href="#top"><img src="../assets/img/themes/AppIcon.webp" alt="" width="28" height="28"><span>PEACE QR</span></a>
+    <div class="nav-links" id="navLinks"><a href="#menu">教室</a><a href="#day">一日</a><a href="#stages">運営段階</a><a href="#peace">ピースキャラ</a><a href="#pricing">料金</a><a href="#faq">質問</a></div>
+    <div class="lang" aria-label="Language"><a href="../" hreflang="ko" lang="ko" data-lang="ko">한</a><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日</a><a href="../en/" hreflang="en" lang="en" data-lang="en">EN</a></div>
+    <span class="nav-get soon" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span>App Store</span></span>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <p class="eyebrow">教室運営アプリ · iPad · iPhone</p>
+  <h1>QRで回る、<br><em>みんなの教室</em></h1>
+  <p class="lead">生徒が自分のQRをかざすだけで、出欠・提出物・活動が記録されます。アカウント不要、データは端末の中に。</p>
+  <div class="cta"><span class="btn-store soon" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span>App Storeで近日公開</span></span><a class="btn-ghost" href="#menu">詳しく見る</a></div>
+  <div class="hero-stage">
+    <div class="ipad" id="heroPad"><video class="screen" src="../assets/video/ja_preview.mp4" poster="../assets/video/ja_preview_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="PEACE QR"></video></div>
+    <div class="chips" aria-hidden="true"><div class="chip chip1"><span class="dot"></span>青木 陽菜さんの提出を記録しました。</div><div class="chip chip2"><span class="dot"></span>ランダム指名 · 石田 悠真</div><div class="chip chip3"><span class="dot"></span>感謝QR · +5ピース</div></div>
+  </div>
+  <ul class="trust"><li>会員登録なし</li><li>独自サーバーなし</li><li>iPad · iPhone</li><li>한국어 · 日本語 · English</li><li>Basicは無料</li></ul>
+</header>
+
+<section class="sec" id="menu">
+  <div class="sec-head reveal"><p class="eyebrow">ホーム画面</p><h2>教室のモノが、<br>そのまま<em>メニュー</em>に。</h2><p class="sub">説明書を読まなくても、どこを押せばいいか分かります。黒板もプリンターも教室のドアも、それぞれが機能につながっています。</p></div>
+  <div class="room reveal">
+    <div class="ipad"><img class="screen" src="../assets/img/screens/ja_ipad_home.webp" alt="" loading="lazy" width="1800" height="1350"><div class="spots"><button class="spot" data-k="scan" style="left:17.6%;top:43.7%;width:16.5%;height:13.9%" aria-label="スキャン"></button><button class="spot" data-k="board" style="left:36.6%;top:40.4%;width:36.2%;height:16.9%" aria-label="黒板"></button><button class="spot" data-k="student" style="left:36.6%;top:33.8%;width:35.3%;height:5.6%" aria-label="生徒"></button><button class="spot" data-k="sign" style="left:45.2%;top:23.5%;width:15.8%;height:7.2%" aria-label="教室名"></button><button class="spot" data-k="desk" style="left:25.8%;top:59.7%;width:21.2%;height:15.6%" aria-label="提出物"></button><button class="spot" data-k="printer" style="left:47.2%;top:61.8%;width:10.7%;height:13.5%" aria-label="印刷"></button><button class="spot" data-k="group" style="left:58.1%;top:60.3%;width:16.7%;height:15.0%" aria-label="グループ"></button><button class="spot" data-k="door" style="left:76.0%;top:44.9%;width:6.7%;height:28.3%" aria-label="設定"></button></div></div>
+    <div class="spot-card" id="spotCard" aria-live="polite"><b id="spotName"></b><span id="spotDesc"></span></div>
+  </div>
+  <div class="spot-tabs reveal"><button class="spot-tab" data-k="scan">スキャン</button><button class="spot-tab" data-k="board">黒板</button><button class="spot-tab" data-k="student">生徒</button><button class="spot-tab" data-k="sign">教室名</button><button class="spot-tab" data-k="desk">提出物</button><button class="spot-tab" data-k="printer">印刷</button><button class="spot-tab" data-k="group">グループ</button><button class="spot-tab" data-k="door">設定</button></div>
+</section>
+
+<section class="sec day" id="day">
+  <div class="sec-head reveal"><p class="eyebrow">先生の一日</p><h2>朝から下校まで、<br>QRひとつで。</h2><p class="sub">生徒が自分で読み取り、先生は確認するだけ。一日の流れで見てみましょう。</p></div>
+  <div class="day-grid">
+    <div class="day-steps"><div class="day-step" data-i="0"><span class="day-time">08:40</span><h3>出欠</h3><p>先生QR → 出欠QR → 欠席した生徒のQR → 完了QRで終わり。欠席者はランダム指名から自動で外れます。</p><img class="day-inline" src="../assets/img/screens/ja_ipad_scan.webp" alt="" loading="lazy" width="1800" height="1350"></div><div class="day-step" data-i="1"><span class="day-time">10:15</span><h3>ランダム指名</h3><p>発表する生徒を公平に選びます。一周するまで同じ生徒は選ばれません。</p><img class="day-inline" src="../assets/img/screens/ja_ipad_random.webp" alt="" loading="lazy" width="1800" height="1350"></div><div class="day-step" data-i="2"><span class="day-time">12:50</span><h3>未完了 · 要確認</h3><p>生徒が自分のQRを読んで、未完了の項目に完了申請を送ります。先生は確認して承認するだけです。</p><img class="day-inline" src="../assets/img/screens/ja_ipad_menu.webp" alt="" loading="lazy" width="1800" height="1350"></div><div class="day-step" data-i="3"><span class="day-time">15:30</span><h3>一日終了</h3><p>一日終了を押すと今日の回が締め切られ、活動は生徒ごとのポートフォリオに積み重なります。</p><img class="day-inline" src="../assets/img/screens/ja_ipad_home.webp" alt="" loading="lazy" width="1800" height="1350"></div></div>
+    <div class="day-sticky"><div class="ipad"><img class="screen on" data-i="0" src="../assets/img/screens/ja_ipad_scan.webp" alt="" loading="lazy" width="1800" height="1350"><img class="screen" data-i="1" src="../assets/img/screens/ja_ipad_random.webp" alt="" loading="lazy" width="1800" height="1350"><img class="screen" data-i="2" src="../assets/img/screens/ja_ipad_menu.webp" alt="" loading="lazy" width="1800" height="1350"><img class="screen" data-i="3" src="../assets/img/screens/ja_ipad_home.webp" alt="" loading="lazy" width="1800" height="1350"></div><div class="day-dots"><span data-i="0" class="on"></span><span data-i="1"></span><span data-i="2"></span><span data-i="3"></span></div></div>
+  </div>
+</section>
+
+<section class="dark" id="scan">
+  <div class="scan-grid">
+    <div class="reveal">
+      <p class="eyebrow">スキャン</p><h2>名簿のチェックが、<br><em>ピッ</em>と一回で。</h2><p class="sub">提出物ごとにQRを貼っておけば、スキャン1回で誰が提出したかすぐに確認できます。</p>
+      <ul class="ticks"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>iPadのカメラまたはBluetooth QRスキャナー</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>別の教室のQRは処理されません</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>読み間違えても管理モードで修正</li></ul>
+    </div>
+    <div class="scanner reveal" aria-hidden="true">
+      <div class="reader"><div class="reader-win"></div><div class="reader-led" id="led"></div></div>
+      <img class="card" id="card" src="../assets/img/cards/ja_card1.webp" alt="">
+      <div class="toast" id="toast"></div>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="stages">
+  <div class="sec-head reveal"><p class="eyebrow">運営段階</p><h2>必要な分だけ、<br><em>オンに。</em></h2><p class="sub">Basicから始めて、教室に慣れてきたら一段ずつ広げていきます。段階は教室ごとに設定します。</p></div>
+  <div class="stages reveal"><button class="stage" style="--c:#f5c84b" data-i="0" aria-expanded="true"><span class="lv">STEP 1</span><span class="st-name">Basic</span><span class="one">出欠と提出をQRで</span><span class="more" data-more="詳しく" data-close="閉じる"></span></button><button class="stage" style="--c:#4cb36a" data-i="1" aria-expanded="false"><span class="lv">STEP 2</span><span class="st-name">+ グループ<b class="pro">Pro</b></span><span class="one">役割とチームをQRで</span><span class="more" data-more="詳しく" data-close="閉じる"></span></button><button class="stage" style="--c:#3d8bf0" data-i="2" aria-expanded="false"><span class="lv">STEP 3</span><span class="st-name">+ ピース<b class="pro">Pro</b></span><span class="one">褒め言葉をピースで</span><span class="more" data-more="詳しく" data-close="閉じる"></span></button><button class="stage" style="--c:#a35ee8" data-i="3" aria-expanded="false"><span class="lv">STEP 4</span><span class="st-name">+ 経済・成長<b class="pro">Pro</b></span><span class="one">教室がレベルアップ</span><span class="more" data-more="詳しく" data-close="閉じる"></span></button></div>
+  <div class="stage-details"><div class="stage-detail open" data-i="0" style="--c:#f5c84b"><p>提出物ごとにQRを貼っておけば、スキャン1回で誰が提出したかすぐに確認できます。名簿を見ながら一つずつチェックしていた作業も、これからはスマートに終わります。</p><div class="chips-row"><span>出欠QR</span><span>提出物</span><span>QR印刷</span><span>ランダム指名</span><span>未完了</span><span>要確認</span><span>ポートフォリオQR</span></div></div><div class="stage-detail" data-i="1" style="--c:#4cb36a"><p>Basicに慣れてきたら、当番やそれぞれの係の役割もQRで管理してみてください。役割を終えた生徒がQRをスキャンすると、すぐに記録されます。教室の運営が少しずつ自動で回り始めます。</p><div class="chips-row"><span>役割</span><span>チーム</span><span>追加グループ</span><span>サポートQR</span><span>放送</span></div></div><div class="stage-detail" data-i="2" style="--c:#3d8bf0"><p>グループに慣れてきたら、褒め言葉をピースで伝えてみてください。ピースはこの教室で使うポイントの単位です。基本の感謝QRのほかにも、ほめる・注意する・イベントなど、いろいろな場面で使えるQRを自分で作れます。たまっていくピースが目に見えるので、頑張った生徒にきちんと報酬が届きます。</p><div class="chips-row"><span>感謝QR</span><span>追加QR</span><span>マスター管理モード</span></div></div><div class="stage-detail" data-i="3" style="--c:#a35ee8"><p>ピースまでひと通り体験したら、最後のステップに進んでみてください。ピースを稼ぎ、使い、保険に入り、対決もする小さな社会が自動で回ります。みんなで積み重ねた活動の分だけ、教室がレベルアップしていく様子を見守ってください。</p><div class="chips-row"><span>教室パネル</span><span>レベル報酬</span><span>成長ミッション</span><span>共同予算</span><span>税金</span><span>対決QR</span><span>自動給与</span><span>パレット</span><span>ランダムタマゴQR</span><span>ピースキャラ</span><span>ごはんQR</span><span>保険QR</span><span>爆発ペナルティ</span></div></div></div>
+</section>
+
+<section class="sec" id="peace">
+  <div class="pc-grid">
+    <div class="reveal">
+      <p class="eyebrow">Pro · ステップ4 経済・成長</p><h2>タマゴから<br><em>Lv.7</em>まで。</h2><p class="sub">生徒は集めたピースでランダムタマゴを買い、ごはんQRで1日1食ずつ育てます。Lv.7まで育ったキャラクターは図鑑に残り、また新しいタマゴに挑戦できます。</p>
+      <div class="rules"><div class="rule"><b>ランダムタマゴ</b><span>生徒QR → 消費QR → ピースキャラ → ランダムタマゴ。10ピースでタマゴがひとつランダムに生まれます。</span></div><div class="rule"><b>ごはんQR</b><span>1ピースで1日1食。その日の「提出後にピース活動」の提出物をすべて出すと、ごはんとして認められます。</span></div><div class="rule"><b>保険</b><span>4日続けてごはんを食べないとキャラクターが消えてしまいます。保険QRで守れます。</span></div><div class="rule"><b>活動ボーナス</b><span>役割・チーム・追加グループを終えると、これまでに完成させたキャラの数だけピースが増えます（最大+4）。</span></div></div>
+    </div>
+    <div class="pet-card reveal">
+      <div class="pet-stage"><div class="pet" id="pet" role="img"></div><div class="pet-shadow"></div></div>
+      <div class="pet-name"><b id="petName"></b><span id="petTitle"></span></div>
+      <div class="pet-bar"><input type="range" id="petLv" min="1" max="7" value="1" step="1" aria-label="Lv"><div class="pet-ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></div>
+      <div class="pet-meta"><span id="petMeals"></span><button class="btn-ghost sm" id="petHatch">別のタマゴをかえす</button></div>
+    </div>
+  </div>
+  <p class="wall-cap reveal">生徒ごとに、ちがうキャラクターに出会えます。</p>
+  <div class="wall" id="wall" aria-hidden="true"><div class="wall-row"></div><div class="wall-row rev"></div></div>
+  <div class="level reveal">
+    <div><p class="eyebrow">教室レベル</p><h3>クラスみんなで<br>Lv.100へ。</h3><p class="sub">役割・チーム・提出・感謝などの活動が、すべて教室EXPになります。人数補正により、5人の教室も30人の教室と同じ速さで育ちます。教室Lvは下がりません。</p></div>
+    <div class="lv-track"><div class="lv-rail"><div class="lv-fill" id="lvFill"></div></div><div class="lv-badge" id="lvBadge">Lv.1</div><div class="mark" style="--p:20"><b>Lv.20</b><span>青のパレット · 1回消滅防止保険</span></div><div class="mark" style="--p:40"><b>Lv.40</b><span>EXP ×1.25 · 紫のパレット · ごはん1回 = 2回分 · 退化保険</span></div><div class="mark" style="--p:60"><b>Lv.60</b><span>EXP ×1.5 · 茶色のパレット</span></div><div class="mark" style="--p:80"><b>Lv.80</b><span>EXP ×1.75 · 赤のパレット · ごはん1回 = 3回分 · プレミアム保険</span></div><div class="mark" style="--p:100"><b>Lv.100</b><span>EXP ×2 · プム・黒のパレット</span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="themes">
+  <div class="sec-head reveal"><p class="eyebrow">テーマ</p><h2>先生の一日から生まれた、<br><em>8つ</em>の色。</h2><p class="sub">コピー用紙からブドウ糖補給まで、赤から紫へ虹の順に並びます。アプリのアイコンも一緒に変わります。</p></div>
+  <div class="theme-box reveal" id="themeBox">
+    <img id="thIcon" src="../assets/img/themes/AppIcon.webp" alt="" width="180" height="180">
+    <div class="th-text"><b id="thName">コピー用紙</b><span id="thLine">刷っても刷っても、また必要になります。</span></div>
+    <div class="th-dots" role="group" aria-label="テーマ"><button class="th-dot on" data-i="0" style="--bg:#f8f6f0;--ac:#eb943d" aria-label="コピー用紙"></button><button class="th-dot" data-i="1" style="--bg:#5a1f2a;--ac:#f08594" aria-label="赤ペン"></button><button class="th-dot" data-i="2" style="--bg:#e2a97c;--ac:#db7a4d" aria-label="退勤の空"></button><button class="th-dot" data-i="3" style="--bg:#e6d090;--ac:#e0ad38" aria-label="蛍光ペン"></button><button class="th-dot" data-i="4" style="--bg:#203326;--ac:#7ac794" aria-label="黒板"></button><button class="th-dot" data-i="5" style="--bg:#afcde3;--ac:#619ee0" aria-label="出勤の空"></button><button class="th-dot" data-i="6" style="--bg:#1a233a;--ac:#94b8f5" aria-label="残業の空"></button><button class="th-dot" data-i="7" style="--bg:#3c2648;--ac:#c780e6" aria-label="ブドウ糖補給"></button></div>
+  </div>
+</section>
+
+<section class="sec" id="print">
+  <div class="print-grid">
+    <div class="reveal"><p class="eyebrow">QR印刷</p><h2>印刷して、切って、<br>配れば完了。</h2><p class="sub">生徒QRカードと生徒別の提出物QRをPDFで作ります。カードには番号・名前・教室が入り、点線に沿って切るだけです。</p>
+      <ul class="pr-list"><li><b>運営QR</b><span>先生QR、感謝QR・追加QR</span></li><li><b>生徒QR</b><span>生徒1人に1枚</span></li><li><b>提出物QR</b><span>生徒別に、提出物に貼って</span></li><li><b>カスタムQR</b><span>必要なものだけ枚数まで</span></li></ul><p class="pr-sizes">小 · 中 · 大、3つのサイズ</p></div>
+    <div class="paper reveal"><img src="../assets/img/cards/ja_sheet.webp" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-head reveal"><p class="eyebrow">その他の機能</p><h2>細かいところまで、<br>教室に合わせました。</h2></div>
+  <div class="feats"><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>放送</h3><p>スキャン画面に今日のお知らせや教室のニュースを表示します。役割王・感謝王などの順位も出せます。</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg><h3>ポートフォリオ</h3><p>一日終了ごとにたまる生徒別の提出・活動・ピースの変化をグラフで見られます。</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>管理を保護</h3><p>生徒がスキャンしている間も、設定はFace ID・Touch IDで守ります。</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><h3>カメラでもスキャン</h3><p>スキャナーがなくてもiPadのカメラで読み取れます。画面の番号を押してもOKです。</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v4h3l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><h3>サウンド</h3><p>ボタン音とQR音を別々に調整。画面を見なくても読み取れたか分かります。</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><h3>3つの言語</h3><p>日本語・韓国語・英語。端末の言語に合わせ、アプリだけ変えることもできます。</p></div></div>
+</section>
+
+<section class="soft" id="sync">
+  <div class="sync">
+    <div class="reveal"><p class="eyebrow">iCloud同期 · Pro</p><h2>iPadで管理して、<br>iPhoneで確認。</h2><p class="sub">同じAppleアカウントの端末どうしで、同じ教室データを見られます。管理端末1台での変更が、iCloudを通じて閲覧端末に届きます。</p><div class="flow"><div><b>管理端末</b><span>iPad 1台</span></div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><div><b>iCloud</b><span>変更を共有</span></div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><div><b>閲覧端末</b><span>他のiPad · iPhone</span></div></div></div>
+    <div class="phones reveal">
+      <div class="iphone"><img src="../assets/img/screens/ja_iphone_home.webp" alt="" loading="lazy" width="506" height="1100"></div>
+      <div class="iphone up"><img src="../assets/img/screens/ja_iphone_random.webp" alt="" loading="lazy" width="506" height="1100"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="privacy">
+  <div class="sec-head reveal"><p class="eyebrow">プライバシー</p><h2>生徒の情報は、<br><em>先生の端末</em>の中に。</h2></div>
+  <div class="pvs"><div class="pv reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><h3>会員登録なし</h3><p>アカウントを作る必要はありません。インストールしてすぐに使えます。</p></div><div class="pv reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/><path d="M3 3l18 18"/></svg><h3>独自サーバーなし</h3><p>PEACE QRには、生徒の名前や記録を集めるサーバーがありません。データは基本的に端末の中だけにあります。</p></div><div class="pv reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l3 3"/></svg><h3>教室コード</h3><p>すべてのQRに英字5文字の教室コードが入り、別の教室のQRを読んでも処理されません。2つの教室のコードが偶然一致する確率は約1,188万分の1。</p></div></div>
+  <p class="center reveal"><a class="link" href="https://obvious-potential-9fd.notion.site/42d8eaa28b83815cb871c8d6f5c9a631" target="_blank" rel="noopener">プライバシーポリシーを読む →</a></p>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="sec-head reveal"><p class="eyebrow">料金</p><h2>Basicで十分に、<br>必要ならPro。</h2></div>
+  <div class="plans"><div class="plan reveal"><div class="plan-head"><h3>Basic</h3><span class="price">無料</span></div><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>出欠・提出物・QRスキャン</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>QR印刷</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ランダム指名・未完了・要確認</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ポートフォリオ</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>複数の教室</li></ul></div><div class="plan pro reveal"><div class="plan-head"><h3>Pro</h3><span class="price">月額 · 年額サブスクリプション</span></div><div class="trial">年額プランは最初の3か月無料</div><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>+ グループ（役割・チーム・放送）</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>+ ピース（感謝QR・追加QR）</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>+ 経済・成長（ピースキャラ・教室レベル）</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>iCloud同期（iPad・iPhone）</li></ul></div></div>
+  <p class="plan-note reveal">Proの期限後はBasicに戻り、教室の記録は残ります。価格はApp Storeでご確認ください。</p>
+</section>
+
+<section class="sec" id="start">
+  <div class="sec-head reveal"><p class="eyebrow">はじめかた</p><h2>はじめかたは、<br>かんたん。</h2></div>
+  <ol class="steps"><li class="reveal"><span class="n">1</span><h3>教室を登録</h3><p>設定 → 教室で教室名と先生名を決めます。</p></li><li class="reveal"><span class="n">2</span><h3>生徒を登録</h3><p>生徒の名前を入力します。ニックネームでも大丈夫です。</p></li><li class="reveal"><span class="n">3</span><h3>QRを印刷</h3><p>生徒QRを印刷して配ります。</p></li><li class="reveal"><span class="n">4</span><h3>スキャン</h3><p>スキャン画面を開いてQRを読み取れば完了です。</p></li></ol>
+  <p class="center muted reveal">はじめて起動すると、使い方ガイドが画面の上で一歩ずつ案内します。</p>
+  <div class="device reveal">
+    <div><p class="eyebrow">おすすめ機器 · 開発者が使っているスキャナー</p><h3>Tera HW0002</h3><p>BluetoothでiPadにつなぐと、生徒がQRをかざすだけで読み取れます。アプリの設定 → システム → 画面とスキャンに接続手順があります。</p></div>
+    <a class="btn-ghost" href="https://amzn.asia/d/04aS2gzU" target="_blank" rel="noopener">Amazonで見る</a>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="sec-head reveal"><h2>よくある質問</h2></div>
+  <div class="faq reveal"><details><summary>会員登録は必要ですか？</summary><p>いいえ。インストールしてすぐに使えます。</p></details><details><summary>生徒の名前がどこかに送られますか？</summary><p>いいえ。PEACE QRは独自のサーバーを持ちません。iCloud同期をオンにした場合のみ、自分のAppleアカウントの端末間で同期されます。</p></details><details><summary>QRスキャナーは必要ですか？</summary><p>いいえ。設定 → システム → 画面とスキャンでQRタッチとカメラスキャンをオンにすると、iPadのカメラで読み取れます。スキャン画面で生徒の番号を押すこともできます。</p></details><details><summary>複数のクラスを担当しています。</summary><p>クラスごとに教室を作れます。生徒・提出物・記録と運営段階は、教室ごとに別々に保存されます。</p></details><details><summary>iPhoneでも使えますか？</summary><p>iPhoneは閲覧端末として教室と記録を確認できます。データを変更する管理はiPadで行います。（iCloud同期、Pro）</p></details><details><summary>別のクラスの生徒がQRを読んだら？</summary><p>QRには教室コードが入っているので、別の教室のQRは処理されません。</p></details><details><summary>生徒がQRカードをなくしたら？</summary><p>QR印刷 → カスタムQRで、その生徒だけを選んで印刷し直せます。</p></details><details><summary>端末を買い替えたら？</summary><p>設定のバックアップでバックアップファイルを作り、新しい端末でそのファイルから復元できます。</p></details><details><summary>Proの期限が切れたら？</summary><p>Basicに戻り、教室の記録は残ります。</p></details><details><summary>サブスクリプションの解約は？</summary><p>端末の設定のAppleアカウント → サブスクリプションから解約できます。</p></details></div>
+</section>
+
+<section class="final reveal">
+  <div class="final-icons" aria-hidden="true"><img src="../assets/img/themes/AppIcon.webp" alt="" loading="lazy"><img src="../assets/img/themes/ThemeCherry.webp" alt="" loading="lazy"><img src="../assets/img/themes/ThemeCream.webp" alt="" loading="lazy"><img src="../assets/img/themes/ThemeIvory.webp" alt="" loading="lazy"><img src="../assets/img/themes/ThemeChalk.webp" alt="" loading="lazy"><img src="../assets/img/themes/ThemeSky.webp" alt="" loading="lazy"><img src="../assets/img/themes/ThemeNight.webp" alt="" loading="lazy"><img src="../assets/img/themes/ThemeLavender.webp" alt="" loading="lazy"></div>
+  <h2>今日の教室に、<br><em>平和</em>をひとつ。</h2>
+  <p class="sub">先生の負担を減らし、子どもが平和に過ごせるように。</p>
+  <span class="btn-store soon" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span>App Storeで近日公開</span></span>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand"><img src="../assets/img/themes/AppIcon.webp" alt="" width="36" height="36"><div><b>PEACE QR</b><p>教室運営アプリ · iPad · iPhone</p></div></div>
+    <div class="foot-links">
+      
+      <a href="https://www.youtube.com/@PEACEQR.Official" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/peaceqr.official/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://obvious-potential-9fd.notion.site/42d8eaa28b83815cb871c8d6f5c9a631" target="_blank" rel="noopener">プライバシーポリシー</a>
+      <a href="#top">トップへ ↑</a>
+    </div>
+  </div>
+  <p class="copy">© 2026 PEACE QR · <a href="../" lang="ko">한국어</a><a href="../ja/" lang="ja">日本語</a><a href="../en/" lang="en">English</a></p>
+</footer>
+
+<script>window.PAGE={"lang": "ja", "assets": "../assets/", "spots": {"scan": ["スキャン", "テレビを押すとスキャン画面が開きます。生徒がQRをかざすとすぐに記録されます。"], "board": ["黒板", "ランダム指名・未完了・要確認を黒板からすぐに開けます。"], "student": ["生徒", "手形の絵から生徒を登録・管理します。ニックネームでも大丈夫です。"], "sign": ["教室名", "クラスごとに教室を作り、名前を付けます。複数のクラスを切り替えて使えます。"], "desk": ["提出物", "先生の机の書類の山から、宿題や読書記録などの提出物を登録します。"], "printer": ["印刷", "生徒・提出物のQRをカードで印刷します。サイズと配置を選べます。"], "group": ["グループ", "役割・チーム・追加グループで、生徒がみんなで教室を運営します。（Pro）"], "door": ["設定", "教室のドアを開けると設定です。教室・機能・システムをここで決めます。"]}, "scan": {"names": ["青木 陽菜", "石田 悠真", "上野 結衣", "遠藤 蓮", "小川 美咲"], "item": "宿題プリント", "toast": "{n}さんの提出を記録しました。", "cards": ["../assets/img/cards/ja_card1.webp", "../assets/img/cards/ja_card2.webp", "../assets/img/cards/ja_card3.webp", "../assets/img/cards/ja_card4.webp", "../assets/img/cards/ja_card5.webp"]}, "themes": [{"icon": "../assets/img/themes/AppIcon.webp", "bg": "#f8f6f0", "ac": "#eb943d", "dark": 0, "name": "コピー用紙", "line": "刷っても刷っても、また必要になります。"}, {"icon": "../assets/img/themes/ThemeCherry.webp", "bg": "#5a1f2a", "ac": "#f08594", "dark": 1, "name": "赤ペン", "line": "今日も、まるをつけていきます。"}, {"icon": "../assets/img/themes/ThemeCream.webp", "bg": "#e2a97c", "ac": "#db7a4d", "dark": 0, "name": "退勤の空", "line": "今日もこの空を見られますように。"}, {"icon": "../assets/img/themes/ThemeIvory.webp", "bg": "#e6d090", "ac": "#e0ad38", "dark": 0, "name": "蛍光ペン", "line": "大事なところは、とりあえず引いておきます。"}, {"icon": "../assets/img/themes/ThemeChalk.webp", "bg": "#203326", "ac": "#7ac794", "dark": 1, "name": "黒板", "line": "消しても消しても、また埋まっていく場所。"}, {"icon": "../assets/img/themes/ThemeSky.webp", "bg": "#afcde3", "ac": "#619ee0", "dark": 0, "name": "出勤の空", "line": "今日も新しい一日が始まります。"}, {"icon": "../assets/img/themes/ThemeNight.webp", "bg": "#1a233a", "ac": "#94b8f5", "dark": 1, "name": "残業の空", "line": "退勤の空を逃すと出会えます。ゆっくり休んでください。"}, {"icon": "../assets/img/themes/ThemeLavender.webp", "bg": "#3c2648", "ac": "#c780e6", "dark": 1, "name": "ブドウ糖補給", "line": "先生にも充電が必要です。今日もお疲れ様でした。"}], "pc": {"lv": "Lv.", "meals": "ごはん累計 {n}回", "need": [0, 5, 15, 30, 50, 75, 105]}};</script>
+<script src="../assets/main.js?v=b99e6335" defer></script>
+</body>
+</html>
