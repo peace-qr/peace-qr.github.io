@@ -207,13 +207,11 @@
     const dots = $$(".th-dot"), ic = $("#thIcon");
     let i = 0, auto = true, seen = false;
     P.themes.forEach(t => { const im = new Image(); im.src = t.icon; });
-    const ink = (hex, amt) => "#" + [1, 3, 5].map(j => Math.round(parseInt(hex.slice(j, j + 2), 16) * (1 - amt)).toString(16).padStart(2, "0")).join("");
     const set = (k, user) => {
       i = k; const t = P.themes[k];
       box.style.setProperty("--tbg", t.bg); box.style.setProperty("--tac", t.ac);
-      box.style.setProperty("--tfg", t.dark ? "#f5f5f7" : "#1d1d1f");
-      if (user) { // 직접 고르면 사이트 강조색도 그 테마로 (글자로 읽히게 조금 어둡게)
-        document.documentElement.style.setProperty("--accent", ink(t.ac, .28));
+      if (user) { // 직접 고르면 사이트 강조색도 그 테마로
+        document.documentElement.style.setProperty("--accent", t.ac);
         document.documentElement.style.setProperty("--glow", t.ac + "66");
       }
       ic.classList.add("swap");
