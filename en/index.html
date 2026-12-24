@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=1d72c7bf">
+<link rel="stylesheet" href="../assets/style.css?v=c16d8a42">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PEACE QR", "operatingSystem": "iPadOS, iOS", "applicationCategory": "EducationalApplication", "description": "A classroom app that records attendance, assignments, and activity with QR scans. No sign-up. Your data stays on your device. iPad · iPhone", "inLanguage": ["ko", "ja", "en"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Install the app and start right away."}}, {"@type": "Question", "name": "Are student names sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. PEACE QR has no server of its own. Data syncs only between devices on your Apple Account, and only if you turn on iCloud sync."}}, {"@type": "Question", "name": "Do I need a QR scanner?", "acceptedAnswer": {"@type": "Answer", "text": "No. Turn on QR Touch and Camera Scan in Settings → Scan to read QR with the iPad camera. You can also tap a student's number on the scan screen. Bluetooth scanning is tested with the Tera HW0002. Other models may not connect."}}, {"@type": "Question", "name": "I teach several classes.", "acceptedAnswer": {"@type": "Answer", "text": "Create a class for each one. Students, assignments, records, and stages are saved separately per class."}}, {"@type": "Question", "name": "Can I use it on iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone works as a view device to see classes and records. Changes are made on iPad. (iCloud sync, Pro)"}}, {"@type": "Question", "name": "What if a student scans another class's QR?", "acceptedAnswer": {"@type": "Answer", "text": "Every QR carries a class code, so QR codes from other classes are ignored."}}, {"@type": "Question", "name": "What if a student loses their QR card?", "acceptedAnswer": {"@type": "Answer", "text": "In QR printing → Custom QR, pick just that student and print it again."}}, {"@type": "Question", "name": "What happens when I change devices?", "acceptedAnswer": {"@type": "Answer", "text": "Create a backup file under Backup in Settings, then restore from it on the new device."}}, {"@type": "Question", "name": "What happens when Pro ends?", "acceptedAnswer": {"@type": "Answer", "text": "You return to Basic, and your class data is kept."}}, {"@type": "Question", "name": "How do I cancel my subscription?", "acceptedAnswer": {"@type": "Answer", "text": "Go to your Apple Account → Subscriptions in your device's Settings."}}]}</script>
 </head>
@@ -70,13 +70,9 @@
       <div class="log" id="log"></div>
     </div>
   </div>
-</section>
-
-<section class="sec" id="why">
-  <div class="print-grid why-grid">
-    <div class="reveal"><p class="eyebrow">A QR, not a button</p><h2>Why QR codes?</h2><p class="sub">Because you know who did it. Anyone can tap a button, and you can&#x27;t tell who. A QR is scanned by the student who holds the card.</p>
-      <p class="why-set">Recommended setup</p>
-      <div class="rules"><div class="rule"><b>Device Authentication on</b><span>Only you can open “Admin” and “Class.”</span></div><div class="rule"><b>QR Touch off</b><span>Student taps don&#x27;t change records.</span></div></div><p class="pr-sizes">Turning off QR Touch also turns off Camera Scan, so this suits classes that use a QR scanner.</p></div>
+  <p class="why-link reveal">And that one beep records who did it, too.</p>
+  <div class="scan-grid" id="why">
+    <div class="reveal"><p class="eyebrow">A QR, not a button</p><h2>Why QR codes?</h2><p class="sub">Anyone can tap a button, and you can&#x27;t tell who. A QR is scanned by the student who holds the card.</p></div>
     <div class="ipad reveal"><picture><source media="(max-width:700px)" srcset="../assets/img/day/en_why_m.webp"><img class="screen" src="../assets/img/day/en_why.webp" alt="The scan screen after a student scans their own QR and finishes a job" width="1700" height="1116" loading="lazy"></picture></div>
   </div>
 </section>
@@ -123,26 +119,12 @@
   </div>
 </section>
 
-<section class="sec" id="themes">
-  <div class="sec-head reveal"><p class="eyebrow">Themes</p><h2>Six colors from<br>a <em>teacher's day</em>.</h2><p class="sub">From Morning Commute Sky to Glucose Recharge, in the order of a teacher&#x27;s day. The app icon changes with them.</p></div>
-  <div class="theme-box reveal" id="themeBox" style="--tbg:#ddebf6;--tac:#0a6fa0">
-    <img id="thIcon" src="../assets/img/themes/ThemeSky.webp" alt="" width="180" height="180">
-    <div class="th-text"><b id="thName">Morning Commute Sky</b><span id="thLine">Another school day begins.</span></div>
-    <div class="th-dots" role="group" aria-label="Themes"><button class="th-dot on" data-i="0" style="--bg:#ddebf6;--ac:#0a6fa0" aria-label="Morning Commute Sky"></button><button class="th-dot" data-i="1" style="--bg:#f7f6f2;--ac:#2b2d31" aria-label="Copy Paper"></button><button class="th-dot" data-i="2" style="--bg:#dfe9e0;--ac:#2d6e4a" aria-label="Chalkboard"></button><button class="th-dot" data-i="3" style="--bg:#f7efb6;--ac:#8a6a00" aria-label="Highlighter"></button><button class="th-dot" data-i="4" style="--bg:#f7dcc6;--ac:#a0522d" aria-label="Going-Home Sky"></button><button class="th-dot" data-i="5" style="--bg:#ece5f4;--ac:#8a44c2" aria-label="Glucose Recharge"></button></div>
-  </div>
-</section>
-
 <section class="sec" id="print">
   <div class="print-grid">
     <div class="reveal"><p class="eyebrow">QR printing</p><h2>Print, cut,<br>hand out. Done.</h2><p class="sub">Make student QR cards and per-student assignment QR as a PDF. Each card has a number, name, and class. Just cut along the solid lines.</p>
       <ul class="pr-list"><li><b>Operation QR</b><span>Teacher QR, Thanks and Extra QR</span></li><li><b>Student QR</b><span>One card per student</span></li><li><b>Assignment QR</b><span>Per student, stuck on the work</span></li><li><b>Custom QR</b><span>Only what you need, in any quantity</span></li></ul><p class="pr-sizes">Small · Medium · Large</p></div>
     <div class="paper reveal"><img src="../assets/img/cards/en_sheet.webp" alt="" loading="lazy"></div>
   </div>
-</section>
-
-<section class="sec">
-  <div class="sec-head reveal"><p class="eyebrow">More features</p><h2>Every detail,<br>made for class.</h2></div>
-  <div class="feats"><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Broadcast</h3><p>Show announcements and class news on the scan screen, plus leaderboards like top helpers and thanks.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg><h3>Portfolio</h3><p>See each student&#x27;s submissions, activity, and Peace over time, saved at every End Day.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Protected admin</h3><p>With Device Authentication on, settings stay behind Face ID or Touch ID, even while students scan.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><h3>Camera scanning</h3><p>No scanner? Use the iPad camera, or just tap a student&#x27;s number on screen.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v4h3l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><h3>Sound</h3><p>Set button and QR sounds separately, so you hear a scan without looking.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><h3>Three languages</h3><p>Korean, Japanese, and English. Follows your device, or set the app on its own.</p></div></div>
 </section>
 
 <section class="soft" id="sync">
@@ -153,6 +135,20 @@
       <div class="iphone up"><img src="../assets/img/screens/en_iphone_random.webp" alt="" loading="lazy" width="506" height="1100"></div>
     </div>
   </div>
+</section>
+
+<section class="sec" id="themes">
+  <div class="sec-head reveal"><p class="eyebrow">Themes</p><h2>Six colors from<br>a <em>teacher's day</em>.</h2><p class="sub">From Morning Commute Sky to Glucose Recharge, in the order of a teacher&#x27;s day. The app icon changes with them.</p></div>
+  <div class="theme-box reveal" id="themeBox" style="--tbg:#ddebf6;--tac:#0a6fa0">
+    <img id="thIcon" src="../assets/img/themes/ThemeSky.webp" alt="" width="180" height="180">
+    <div class="th-text"><b id="thName">Morning Commute Sky</b><span id="thLine">Another school day begins.</span></div>
+    <div class="th-dots" role="group" aria-label="Themes"><button class="th-dot on" data-i="0" style="--bg:#ddebf6;--ac:#0a6fa0" aria-label="Morning Commute Sky"></button><button class="th-dot" data-i="1" style="--bg:#f7f6f2;--ac:#2b2d31" aria-label="Copy Paper"></button><button class="th-dot" data-i="2" style="--bg:#dfe9e0;--ac:#2d6e4a" aria-label="Chalkboard"></button><button class="th-dot" data-i="3" style="--bg:#f7efb6;--ac:#8a6a00" aria-label="Highlighter"></button><button class="th-dot" data-i="4" style="--bg:#f7dcc6;--ac:#a0522d" aria-label="Going-Home Sky"></button><button class="th-dot" data-i="5" style="--bg:#ece5f4;--ac:#8a44c2" aria-label="Glucose Recharge"></button></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-head reveal"><p class="eyebrow">More features</p><h2>Every detail,<br>made for class.</h2></div>
+  <div class="feats"><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Broadcast</h3><p>Show announcements and class news on the scan screen, plus leaderboards like top helpers and thanks.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg><h3>Portfolio</h3><p>See each student&#x27;s submissions, activity, and Peace over time, saved at every End Day.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Protected admin</h3><p>With Device Authentication on, settings stay behind Face ID or Touch ID, even while students scan.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><h3>Camera scanning</h3><p>No scanner? Use the iPad camera, or just tap a student&#x27;s number on screen.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v4h3l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><h3>Sound</h3><p>Set button and QR sounds separately, so you hear a scan without looking.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><h3>Three languages</h3><p>Korean, Japanese, and English. Follows your device, or set the app on its own.</p></div></div>
 </section>
 
 <section class="sec" id="privacy">
@@ -175,6 +171,8 @@
     <div><p class="eyebrow">Recommended · the scanner the developer uses</p><h3>Tera HW0002</h3><p>Connect it to iPad over Bluetooth, and students only need to hold up their QR. Setup steps are in Settings → Scan.</p></div>
     <a class="btn-ghost" href="https://amzn.asia/d/04aS2gzU" target="_blank" rel="noopener">View on Amazon</a>
   </div>
+  <div class="setup reveal"><p class="why-set">Recommended setup</p>
+    <div class="rules"><div class="rule"><b>Device Authentication on</b><span>Only you can open “Admin” and “Class.”</span></div><div class="rule"><b>QR Touch off</b><span>Student taps don&#x27;t change records.</span></div></div><p class="pr-sizes">Turning off QR Touch also turns off Camera Scan, so this suits classes that use a QR scanner.</p></div>
 </section>
 
 <section class="sec" id="faq">
@@ -207,6 +205,6 @@
 </footer>
 
 <script>window.PAGE={"lang": "en", "assets": "../assets/", "spots": {"scan": ["Scan", "Tap the TV to open the scan screen. Scan an assignment QR and it is recorded right away."], "board": ["Chalkboard", "Open Random, Incomplete, and Needs Check right from the chalkboard."], "student": ["Students", "Add and manage students from the handprints. Nicknames are fine."], "sign": ["Class name", "Create a class for each group you teach and name it. Switch between classes anytime."], "desk": ["Assignments", "Add homework, reading logs, and other assignments from the papers on the teacher's desk."], "printer": ["Print", "Print student and assignment QR as cards, with your choice of size and layout."], "group": ["Groups", "Set up jobs, teams, and groups so students help run the class. (Pro)"], "door": ["Settings", "Open the classroom door for settings: class, features, and display."]}, "scan": {"names": ["Ava Brown", "Ben Carter", "Chloe Davis", "Daniel Evans", "Emma Foster"], "item": "Homework sheet", "toast": "{n}'s submission was recorded.", "cards": ["../assets/img/cards/en_card1.webp", "../assets/img/cards/en_card2.webp", "../assets/img/cards/en_card3.webp", "../assets/img/cards/en_card4.webp", "../assets/img/cards/en_card5.webp"]}, "themes": [{"icon": "../assets/img/themes/ThemeSky.webp", "bg": "#ddebf6", "ac": "#0a6fa0", "name": "Morning Commute Sky", "line": "Another school day begins."}, {"icon": "../assets/img/themes/AppIcon.webp", "bg": "#f7f6f2", "ac": "#2b2d31", "name": "Copy Paper", "line": "Print it. Use it. Need another."}, {"icon": "../assets/img/themes/ThemeChalk.webp", "bg": "#dfe9e0", "ac": "#2d6e4a", "name": "Chalkboard", "line": "Erase it. Fill it. Repeat."}, {"icon": "../assets/img/themes/ThemeIvory.webp", "bg": "#f7efb6", "ac": "#8a6a00", "name": "Highlighter", "line": "If it looks important, highlight it."}, {"icon": "../assets/img/themes/ThemeCream.webp", "bg": "#f7dcc6", "ac": "#a0522d", "name": "Going-Home Sky", "line": "May you actually see this sky today."}, {"icon": "../assets/img/themes/ThemeLavender.webp", "bg": "#ece5f4", "ac": "#8a44c2", "name": "Glucose Recharge", "line": "Teachers need recharging too. Thank you for all your hard work today."}], "pc": {"lv": "Lv.", "meals": "{n} meals", "need": [0, 5, 15, 30, 50, 75, 105]}};</script>
-<script src="../assets/main.js?v=1d72c7bf" defer></script>
+<script src="../assets/main.js?v=c16d8a42" defer></script>
 </body>
 </html>

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css?v=1d72c7bf">
+<link rel="stylesheet" href="assets/style.css?v=c16d8a42">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PEACE QR", "operatingSystem": "iPadOS, iOS", "applicationCategory": "EducationalApplication", "description": "QR을 찍으면 출결·제출물·활동이 기록되는 교실 운영 앱. 회원 가입 없이, 데이터는 내 기기 안에. iPad · iPhone", "inLanguage": ["ko", "ja", "en"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "회원 가입이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 앱을 설치하면 바로 쓸 수 있습니다."}}, {"@type": "Question", "name": "학생 이름이 어딘가로 보내지나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. PEACE QR은 자체 서버가 없습니다. iCloud 동기화를 켠 경우에만 내 Apple 계정의 기기끼리 맞춰집니다."}}, {"@type": "Question", "name": "QR 스캐너가 꼭 있어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 설정 → 스캔에서 QR 터치와 카메라 스캔을 켜면 iPad 카메라로 읽을 수 있습니다. 스캔 화면에서 학생 번호를 눌러도 됩니다. 블루투스 스캐너는 Tera HW0002로 확인했으며, 다른 기종은 연결되지 않을 수 있습니다."}}, {"@type": "Question", "name": "여러 반을 맡고 있어요.", "acceptedAnswer": {"@type": "Answer", "text": "반마다 교실을 따로 만들 수 있습니다. 학생·제출물·기록과 운영 단계가 교실마다 따로 저장됩니다."}}, {"@type": "Question", "name": "iPhone에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone은 열람 기기로 교실과 기록을 확인합니다. 데이터를 바꾸는 관리는 iPad에서 합니다. (iCloud 동기화, Pro)"}}, {"@type": "Question", "name": "다른 반 학생이 QR을 잘못 찍으면요?", "acceptedAnswer": {"@type": "Answer", "text": "QR마다 교실 코드가 들어 있어, 다른 교실의 QR은 처리되지 않습니다."}}, {"@type": "Question", "name": "학생이 QR 카드를 잃어버리면요?", "acceptedAnswer": {"@type": "Answer", "text": "QR 인쇄 → 맞춤 QR에서 그 학생만 골라 다시 뽑으면 됩니다."}}, {"@type": "Question", "name": "기기를 바꾸면 데이터는요?", "acceptedAnswer": {"@type": "Answer", "text": "설정의 백업에서 백업 파일을 만들고, 새 기기에서 그 파일로 복원할 수 있습니다."}}, {"@type": "Question", "name": "Pro 구독이 끝나면요?", "acceptedAnswer": {"@type": "Answer", "text": "Basic으로 돌아가며, 교실 기록은 그대로 남습니다."}}, {"@type": "Question", "name": "구독은 어떻게 해지하나요?", "acceptedAnswer": {"@type": "Answer", "text": "기기 설정의 Apple 계정 → 구독에서 해지할 수 있습니다."}}]}</script>
 </head>
@@ -70,13 +70,9 @@
       <div class="log" id="log"></div>
     </div>
   </div>
-</section>
-
-<section class="sec" id="why">
-  <div class="print-grid why-grid">
-    <div class="reveal"><p class="eyebrow">버튼이 아니라 QR</p><h2>QR로 관리하는 이유</h2><p class="sub">누가 했는지 남기 때문입니다. 화면의 버튼은 누가 눌렀는지 알 수 없지만, QR은 자기 카드를 가진 학생이 스스로 찍습니다.</p>
-      <p class="why-set">추천 설정</p>
-      <div class="rules"><div class="rule"><b>기기 인증 켜기</b><span>「관리」와 「교실로」는 선생님만 열 수 있습니다.</span></div><div class="rule"><b>QR 터치 끄기</b><span>학생이 화면을 눌러도 기록은 바뀌지 않습니다.</span></div></div><p class="pr-sizes">QR 터치를 끄면 카메라 스캔도 함께 꺼집니다. QR 스캐너를 쓰는 교실에 추천합니다.</p></div>
+  <p class="why-link reveal">그 한 번에, 누가 했는지도 남습니다.</p>
+  <div class="scan-grid" id="why">
+    <div class="reveal"><p class="eyebrow">버튼이 아니라 QR</p><h2>QR로 관리하는 이유</h2><p class="sub">화면의 버튼은 누가 눌렀는지 알 수 없습니다. QR은 자기 카드를 가진 학생이 스스로 찍습니다.</p></div>
     <div class="ipad reveal"><picture><source media="(max-width:700px)" srcset="assets/img/day/ko_why_m.webp"><img class="screen" src="assets/img/day/ko_why.webp" alt="자기 QR을 찍은 학생의 역할이 기록된 스캔 화면" width="1700" height="1116" loading="lazy"></picture></div>
   </div>
 </section>
@@ -123,26 +119,12 @@
   </div>
 </section>
 
-<section class="sec" id="themes">
-  <div class="sec-head reveal"><p class="eyebrow">테마</p><h2>교사의 하루에서<br>가져온 <em>여섯 가지</em> 색.</h2><p class="sub">출근 하늘부터 포도당 충전까지, 교사의 하루 순서로 이어집니다. 앱 아이콘도 함께 바뀝니다.</p></div>
-  <div class="theme-box reveal" id="themeBox" style="--tbg:#ddebf6;--tac:#0a6fa0">
-    <img id="thIcon" src="assets/img/themes/ThemeSky.webp" alt="" width="180" height="180">
-    <div class="th-text"><b id="thName">출근 하늘</b><span id="thLine">오늘도 새로운 하루가 시작됩니다.</span></div>
-    <div class="th-dots" role="group" aria-label="테마"><button class="th-dot on" data-i="0" style="--bg:#ddebf6;--ac:#0a6fa0" aria-label="출근 하늘"></button><button class="th-dot" data-i="1" style="--bg:#f7f6f2;--ac:#2b2d31" aria-label="복사용지"></button><button class="th-dot" data-i="2" style="--bg:#dfe9e0;--ac:#2d6e4a" aria-label="칠판"></button><button class="th-dot" data-i="3" style="--bg:#f7efb6;--ac:#8a6a00" aria-label="형광펜"></button><button class="th-dot" data-i="4" style="--bg:#f7dcc6;--ac:#a0522d" aria-label="퇴근 하늘"></button><button class="th-dot" data-i="5" style="--bg:#ece5f4;--ac:#8a44c2" aria-label="포도당 충전"></button></div>
-  </div>
-</section>
-
 <section class="sec" id="print">
   <div class="print-grid">
     <div class="reveal"><p class="eyebrow">QR 인쇄</p><h2>출력하고, 자르고,<br>나눠 주면 끝.</h2><p class="sub">학생 QR 카드와 학생별 제출물 QR을 PDF로 만듭니다. 카드마다 번호·이름·교실이 들어가고, 실선을 따라 자르면 됩니다.</p>
       <ul class="pr-list"><li><b>운영 QR</b><span>교사 QR, 감사 QR·추가 QR</span></li><li><b>학생 QR</b><span>학생 한 명마다 한 장</span></li><li><b>제출물 QR</b><span>학생별로, 제출물에 붙여서</span></li><li><b>맞춤 QR</b><span>필요한 것만 골라 수량까지</span></li></ul><p class="pr-sizes">소 · 중 · 대, 세 가지 크기</p></div>
     <div class="paper reveal"><img src="assets/img/cards/ko_sheet.webp" alt="" loading="lazy"></div>
   </div>
-</section>
-
-<section class="sec">
-  <div class="sec-head reveal"><p class="eyebrow">그 밖의 기능</p><h2>작은 것까지<br>교실에 맞췄습니다.</h2></div>
-  <div class="feats"><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>방송</h3><p>스캔 화면에 오늘의 안내와 교실 소식을 띄웁니다. 역할왕·감사왕 같은 순위도 보여 줄 수 있습니다.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg><h3>포트폴리오</h3><p>하루 끝마다 쌓인 학생별 제출·활동·피스 변화를 그래프로 봅니다.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>관리 보호</h3><p>기기 인증을 켜면, 학생이 스캔하는 동안에도 설정을 Face ID·Touch ID로 지킵니다.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><h3>카메라로도 스캔</h3><p>스캐너가 없어도 iPad 카메라로 읽습니다. 화면의 번호를 눌러도 됩니다.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v4h3l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><h3>소리</h3><p>버튼 소리와 QR 소리를 따로 맞춥니다. 화면을 보지 않아도 찍혔는지 압니다.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><h3>3개 언어</h3><p>한국어·일본어·영어. 기기 언어를 따르고, 앱만 따로 바꿀 수도 있습니다.</p></div></div>
 </section>
 
 <section class="soft" id="sync">
@@ -153,6 +135,20 @@
       <div class="iphone up"><img src="assets/img/screens/ko_iphone_random.webp" alt="" loading="lazy" width="506" height="1100"></div>
     </div>
   </div>
+</section>
+
+<section class="sec" id="themes">
+  <div class="sec-head reveal"><p class="eyebrow">테마</p><h2>교사의 하루에서<br>가져온 <em>여섯 가지</em> 색.</h2><p class="sub">출근 하늘부터 포도당 충전까지, 교사의 하루 순서로 이어집니다. 앱 아이콘도 함께 바뀝니다.</p></div>
+  <div class="theme-box reveal" id="themeBox" style="--tbg:#ddebf6;--tac:#0a6fa0">
+    <img id="thIcon" src="assets/img/themes/ThemeSky.webp" alt="" width="180" height="180">
+    <div class="th-text"><b id="thName">출근 하늘</b><span id="thLine">오늘도 새로운 하루가 시작됩니다.</span></div>
+    <div class="th-dots" role="group" aria-label="테마"><button class="th-dot on" data-i="0" style="--bg:#ddebf6;--ac:#0a6fa0" aria-label="출근 하늘"></button><button class="th-dot" data-i="1" style="--bg:#f7f6f2;--ac:#2b2d31" aria-label="복사용지"></button><button class="th-dot" data-i="2" style="--bg:#dfe9e0;--ac:#2d6e4a" aria-label="칠판"></button><button class="th-dot" data-i="3" style="--bg:#f7efb6;--ac:#8a6a00" aria-label="형광펜"></button><button class="th-dot" data-i="4" style="--bg:#f7dcc6;--ac:#a0522d" aria-label="퇴근 하늘"></button><button class="th-dot" data-i="5" style="--bg:#ece5f4;--ac:#8a44c2" aria-label="포도당 충전"></button></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-head reveal"><p class="eyebrow">그 밖의 기능</p><h2>작은 것까지<br>교실에 맞췄습니다.</h2></div>
+  <div class="feats"><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>방송</h3><p>스캔 화면에 오늘의 안내와 교실 소식을 띄웁니다. 역할왕·감사왕 같은 순위도 보여 줄 수 있습니다.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg><h3>포트폴리오</h3><p>하루 끝마다 쌓인 학생별 제출·활동·피스 변화를 그래프로 봅니다.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>관리 보호</h3><p>기기 인증을 켜면, 학생이 스캔하는 동안에도 설정을 Face ID·Touch ID로 지킵니다.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><h3>카메라로도 스캔</h3><p>스캐너가 없어도 iPad 카메라로 읽습니다. 화면의 번호를 눌러도 됩니다.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v4h3l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><h3>소리</h3><p>버튼 소리와 QR 소리를 따로 맞춥니다. 화면을 보지 않아도 찍혔는지 압니다.</p></div><div class="feat reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><h3>3개 언어</h3><p>한국어·일본어·영어. 기기 언어를 따르고, 앱만 따로 바꿀 수도 있습니다.</p></div></div>
 </section>
 
 <section class="sec" id="privacy">
@@ -175,6 +171,8 @@
     <div><p class="eyebrow">추천 기기 · 개발자가 쓰는 스캐너</p><h3>Tera HW0002</h3><p>블루투스로 iPad에 연결해 두면 QR을 대자마자 읽힙니다. 앱의 설정 → 스캔에 연결 순서가 있습니다.</p></div>
     <a class="btn-ghost" href="https://amzn.asia/d/04aS2gzU" target="_blank" rel="noopener">Amazon에서 보기</a>
   </div>
+  <div class="setup reveal"><p class="why-set">추천 설정</p>
+    <div class="rules"><div class="rule"><b>기기 인증 켜기</b><span>「관리」와 「교실로」는 선생님만 열 수 있습니다.</span></div><div class="rule"><b>QR 터치 끄기</b><span>학생이 화면을 눌러도 기록은 바뀌지 않습니다.</span></div></div><p class="pr-sizes">QR 터치를 끄면 카메라 스캔도 함께 꺼집니다. QR 스캐너를 쓰는 교실에 추천합니다.</p></div>
 </section>
 
 <section class="sec" id="faq">
@@ -207,6 +205,6 @@
 </footer>
 
 <script>window.PAGE={"lang": "ko", "assets": "assets/", "spots": {"scan": ["스캔", "TV를 누르면 스캔 화면이 열립니다. 제출물 QR을 찍으면 바로 기록됩니다."], "board": ["칠판", "랜덤·미완료·확인 필요를 칠판에서 바로 엽니다."], "student": ["학생", "손바닥 그림에서 학생을 등록하고 관리합니다. 별명이어도 괜찮습니다."], "sign": ["교실 이름", "반마다 교실을 만들고 이름을 붙입니다. 여러 반을 오가며 쓸 수 있습니다."], "desk": ["제출물", "교사 책상의 서류 더미에서 숙제·독서 기록 같은 제출물을 등록합니다."], "printer": ["인쇄", "학생·제출물 QR을 카드로 인쇄합니다. 크기와 배치를 고를 수 있습니다."], "group": ["그룹", "역할·팀·그룹을 만들어 학생이 교실을 함께 운영합니다. (Pro)"], "door": ["설정", "교실 문을 열면 설정입니다. 교실·기능·화면을 여기서 정합니다."]}, "scan": {"names": ["김서연", "나민준", "류하은", "박지호", "서예린"], "item": "숙제 프린트", "toast": "{n}의 제출을 처리했습니다.", "cards": ["assets/img/cards/ko_card1.webp", "assets/img/cards/ko_card2.webp", "assets/img/cards/ko_card3.webp", "assets/img/cards/ko_card4.webp", "assets/img/cards/ko_card5.webp"]}, "themes": [{"icon": "assets/img/themes/ThemeSky.webp", "bg": "#ddebf6", "ac": "#0a6fa0", "name": "출근 하늘", "line": "오늘도 새로운 하루가 시작됩니다."}, {"icon": "assets/img/themes/AppIcon.webp", "bg": "#f7f6f2", "ac": "#2b2d31", "name": "복사용지", "line": "뽑아도 뽑아도, 또 필요해집니다."}, {"icon": "assets/img/themes/ThemeChalk.webp", "bg": "#dfe9e0", "ac": "#2d6e4a", "name": "칠판", "line": "지워도 지워도 다시 채워지는 곳."}, {"icon": "assets/img/themes/ThemeIvory.webp", "bg": "#f7efb6", "ac": "#8a6a00", "name": "형광펜", "line": "중요한 건 일단 칠하고 봅니다."}, {"icon": "assets/img/themes/ThemeCream.webp", "bg": "#f7dcc6", "ac": "#a0522d", "name": "퇴근 하늘", "line": "오늘도 이 하늘을 볼 수 있기를."}, {"icon": "assets/img/themes/ThemeLavender.webp", "bg": "#ece5f4", "ac": "#8a44c2", "name": "포도당 충전", "line": "선생님도 충전이 필요합니다. 오늘도 수고하셨어요."}], "pc": {"lv": "Lv.", "meals": "밥 누적 {n}회", "need": [0, 5, 15, 30, 50, 75, 105]}};</script>
-<script src="assets/main.js?v=1d72c7bf" defer></script>
+<script src="assets/main.js?v=c16d8a42" defer></script>
 </body>
 </html>

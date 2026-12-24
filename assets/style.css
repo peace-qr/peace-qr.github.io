@@ -240,9 +240,13 @@ a.btn-store:hover{transform:scale(1.035)}
 .paper:hover{transform:rotate(0) scale(1.01)}
 
 /* ---------- 왜 QR인가 ---------- */
-.why-grid h2{font-size:clamp(26px,3vw,36px)}
-.why-set{margin-top:34px;font-size:15px;font-weight:700}
-.why-grid .rules{margin-top:12px}
+.why-link{max-width:var(--max);margin:110px auto 60px;text-align:center;font-size:clamp(20px,2.2vw,27px);font-weight:600;line-height:1.4;text-wrap:balance;word-break:keep-all}
+#why{scroll-margin-top:80px}
+#why h2{font-size:clamp(26px,3vw,36px)}
+.dark .ipad{box-shadow:0 40px 70px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 1.5px #2a2a2d}
+.setup{margin-top:34px}
+.why-set{font-size:15px;font-weight:700}
+.setup .rules{margin-top:12px}
 
 /* ---------- features ---------- */
 .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -373,6 +377,7 @@ a.btn-store:hover{transform:scale(1.035)}
   .spot-card{position:static;transform:none;width:auto;margin-top:16px;box-shadow:none;background:#fff;border:1px solid var(--line)}
   .spot-card.pop{animation:none}
   .scanner{height:420px}
+  .why-link{margin:80px auto 50px}
   .pet{width:192px;height:192px;background-size:1344px 768px}
   @keyframes frames{from{background-position-y:0}to{background-position-y:-768px}}
   .pet-stage{height:230px}
