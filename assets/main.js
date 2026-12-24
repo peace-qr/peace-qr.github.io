@@ -84,7 +84,7 @@
     }, 2800);
   }
 
-  /* ---------- 선생님의 하루 (고정 화면) ---------- */
+  /* ---------- 하루 (고정 화면) ---------- */
   const dayScreens = $$(".day-sticky .screen"), dayDots = $$(".day-dots span"), daySteps = $$(".day-step");
   const setDay = i => {
     daySteps.forEach(s => s.classList.toggle("on", +s.dataset.i === i));
@@ -132,19 +132,71 @@
     if (reduce) { card.classList.add("in"); }
   }
 
-  /* ---------- 운영 단계 ---------- */
-  const stages = $$(".stage"), details = $$(".stage-detail"), detailBox = $(".stage-details");
-  // 휴대폰에서는 설명을 누른 카드 바로 아래에 둔다
-  const placeDetails = () => {
-    const narrow = matchMedia("(max-width:640px)").matches;
-    details.forEach((d, i) => { if (narrow) stages[i].after(d); else detailBox.append(d); });
-  };
-  if (detailBox) { placeDetails(); matchMedia("(max-width:640px)").addEventListener("change", placeDetails); }
-  stages.forEach(b => b.addEventListener("click", () => {
-    const i = b.dataset.i;
-    stages.forEach(s => s.setAttribute("aria-expanded", String(s.dataset.i === i)));
-    details.forEach(d => d.classList.toggle("open", d.dataset.i === i));
-  }));
+  /* ---------- 운영 단계: 앱의 계단과 같은 걸음. 피스가 한 칸씩 오르내리고, 디딘 만큼만 색이 퍼진다 ---------- */
+  const box = $("#stairs");
+  if (box) {
+    const steps = $$(".stair", box), man = $("#climber"), shade = $("#shade"), details = $$(".stage-detail");
+    const SQUAT = 90, JUMP = 340, LAND = 100; // 웅크림 · 뛰기 · 디딤 (밀리초)
+    let at = 0, goal = 0, walking = false, auto = true;
+    // 단마다 피스가 서는 자리: 가운데 x, 발이 닿는 높이(계단 바닥에서부터)
+    const spot = i => ({ x: steps[i].offsetLeft + steps[i].offsetWidth / 2, y: steps[i].offsetHeight });
+    // h: 뛴 높이 0~1, q: 눌린 정도(웅크림·디딤)
+    const put = (x, y, h = 0, q = 0, floor = y) => {
+      const w = man.offsetWidth, H = box.clientHeight;
+      man.style.transform = `translate(${(x - w / 2).toFixed(2)}px,${(H - y - w + 1).toFixed(2)}px) scale(${((1 - .07 * h) * (1 + .8 * q)).toFixed(3)},${((1 + .09 * h) * (1 - q)).toFixed(3)})`;
+      shade.style.transform = `translate(${(x - shade.offsetWidth / 2).toFixed(2)}px,${(H - floor - shade.offsetHeight / 2).toFixed(2)}px)`;
+      shade.style.opacity = Math.max(0, 1 - 1.7 * h).toFixed(3);
+    };
+    const run = (ms, fn) => new Promise(done => {
+      if (reduce) { fn(1); done(); return; }
+      const t0 = performance.now(), step = t => {
+        const p = Math.min(1, Math.max(0, (t - t0) / ms));
+        fn(p);
+        if (p < 1) requestAnimationFrame(step); else done();
+      };
+      requestAnimationFrame(step);
+    });
+    // 색은 단의 위쪽 가운데에서 동그랗게 퍼진다
+    const fill = (i, on, ms, easing) => {
+      const el = steps[i], ink = $("i", el), r = Math.ceil(Math.hypot(el.offsetWidth / 2, el.offsetHeight)) + 1;
+      el.classList.toggle("lit", on);
+      ink.style.transition = reduce || !ms ? "none" : `clip-path ${ms}ms ${easing}`;
+      ink.style.clipPath = `circle(${on ? r : 0}px at 50% 0)`;
+    };
+    const stand = () => { const s = spot(at); put(s.x, s.y); steps.forEach((_, i) => fill(i, i <= at)); };
+    const walk = async () => {
+      if (walking) return;
+      walking = true;
+      while (at !== goal) {
+        const up = goal > at, next = at + (up ? 1 : -1), a = spot(at), b = spot(next), rise = steps[1].offsetHeight - steps[0].offsetHeight;
+        await run(SQUAT, p => put(a.x, a.y, 0, .16 * p));
+        if (!up) fill(at, false, JUMP, "ease-in");
+        await run(JUMP, p => { const h = 4 * p * (1 - p); put(a.x + (b.x - a.x) * p, a.y + (b.y - a.y) * p + rise * .9 * h, h, 0, p < .5 ? a.y : b.y); });
+        at = next;
+        if (up) fill(at, true, 420, "ease-out");
+        await run(LAND, p => put(b.x, b.y, 0, .2 * Math.sin(Math.PI * p)));
+      }
+      walking = false;
+    };
+    const go = i => {
+      goal = i;
+      steps.forEach((s, n) => s.setAttribute("aria-pressed", String(n === i)));
+      details.forEach((d, n) => d.classList.toggle("open", n === i));
+      walk();
+    };
+    steps.forEach((s, i) => s.addEventListener("click", () => { auto = false; go(i); }));
+    stand();
+    new ResizeObserver(() => { if (!walking) stand(); }).observe(box);
+    // 처음 보일 때 한 번만 끝까지 천천히 오른다. 누르면 멈춘다
+    if (!reduce) {
+      let seen = false;
+      new IntersectionObserver(es => { seen = es[0].isIntersecting; }, { threshold: .6 }).observe(box);
+      const timer = setInterval(() => {
+        if (!auto || goal === steps.length - 1) { clearInterval(timer); return; }
+        if (seen && !document.hidden) go(goal + 1);
+      }, 3600);
+    }
+  }
 
   /* ---------- 피스 캐릭터 ---------- */
   const pet = $("#pet"), lvIn = $("#petLv");
@@ -183,33 +235,43 @@
     }).catch(() => {});
   }
 
-  /* ---------- 교실 레벨 막대 ---------- */
-  const fill = $("#lvFill"), badge = $("#lvBadge"), marks = $$(".mark");
-  if (fill) {
-    let done = false;
-    const run = () => {
-      if (done) return; done = true;
-      const t0 = performance.now(), dur = reduce ? 1 : 3200;
+  /* ---------- 교실 레벨: 함께 움직인 만큼 색이 차오른다 ---------- */
+  const lvBar = $("#classLv");
+  if (lvBar) {
+    const hi = $("#levelHi"), sign = $("#levelSign"), marks = $$(".mark");
+    let mine = false, done = false;
+    const set = v => {
+      // 앱의 규칙: 채도 Lv.1 16 % → Lv.99 50 %, Lv.100에 온전한 색
+      const sat = v >= 100 ? 1 : .16 + .34 * (v - 1) / 98;
+      hi.style.opacity = ((sat - .16) / .84).toFixed(3); sign.textContent = "Lv." + v;
+      lvBar.value = v; lvBar.setAttribute("aria-valuetext", "Lv." + v);
+      marks.forEach(m => m.classList.toggle("on", v >= +m.dataset.lv));
+    };
+    lvBar.addEventListener("input", () => { mine = true; set(+lvBar.value); });
+    set(1);
+    new IntersectionObserver(es => {
+      if (!es[0].isIntersecting || done) return;
+      done = true;
+      const t0 = performance.now(), dur = reduce ? 1 : 3600;
       const step = now => {
-        const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3), lv = Math.max(1, Math.round(e * 100));
-        fill.style.width = lv + "%"; badge.style.left = lv + "%"; badge.style.transform = `translateX(-${lv}%)`; badge.textContent = "Lv." + lv;
-        marks.forEach(m => m.classList.toggle("on", lv >= +getComputedStyle(m).getPropertyValue("--p")));
+        if (mine) return;
+        const p = Math.min(1, (now - t0) / dur);
+        set(Math.max(1, Math.round((1 - Math.pow(1 - p, 2)) * 100)));
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
-    };
-    new IntersectionObserver(es => { if (es[0].isIntersecting) run(); }, { threshold: .4 }).observe($(".lv-track"));
+    }, { threshold: .5 }).observe($(".lv-room"));
   }
 
   /* ---------- 테마 체험 ---------- */
-  const box = $("#themeBox");
-  if (box && P.themes) {
+  const themeBox = $("#themeBox");
+  if (themeBox && P.themes) {
     const dots = $$(".th-dot"), ic = $("#thIcon");
     let i = 0, auto = true, seen = false;
     P.themes.forEach(t => { const im = new Image(); im.src = t.icon; });
     const set = (k, user) => {
       i = k; const t = P.themes[k];
-      box.style.setProperty("--tbg", t.bg); box.style.setProperty("--tac", t.ac);
+      themeBox.style.setProperty("--tbg", t.bg); themeBox.style.setProperty("--tac", t.ac);
       if (user) { // 직접 고르면 사이트 강조색도 그 테마로
         document.documentElement.style.setProperty("--accent", t.ac);
         document.documentElement.style.setProperty("--glow", t.ac + "66");
@@ -220,7 +282,7 @@
       dots.forEach(d => d.classList.toggle("on", +d.dataset.i === k));
     };
     dots.forEach(d => d.addEventListener("click", () => { auto = false; set(+d.dataset.i, true); }));
-    new IntersectionObserver(es => { seen = es[0].isIntersecting; }, { threshold: .5 }).observe(box);
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; }, { threshold: .5 }).observe(themeBox);
     setInterval(() => { if (auto && seen && !reduce && !document.hidden) set((i + 1) % P.themes.length); }, 2400);
   }
 })();
