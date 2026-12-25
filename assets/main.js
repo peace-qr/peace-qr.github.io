@@ -36,7 +36,7 @@
   const secObs = new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting) { navMap.forEach(a => a.classList.remove("on")); navMap.get(en.target.id)?.classList.add("on"); }
   }), { rootMargin: "-45% 0px -50% 0px" });
-  navMap.forEach((_, id) => { const s = document.getElementById(id); if (s) secObs.observe(s); });
+  $$("main > section").forEach(s => secObs.observe(s)); // 메뉴에 없는 구역에서는 표시를 끈다
 
   /* ---------- 나타나기 ---------- */
   const rev = new IntersectionObserver(es => es.forEach(en => {
@@ -57,6 +57,20 @@
     };
     addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(tilt); } }, { passive: true });
     tilt();
+  }
+
+  /* ---------- 고민: 말풍선 하나를 고르면 아래에 답이 나온다. 손대기 전까지는 차례로 넘어간다 ---------- */
+  const worries = $$(".worry"), answers = $$(".answers li");
+  if (worries.length) {
+    let at = 0, auto = true, seen = false;
+    const ask = i => {
+      at = i;
+      worries.forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+      answers.forEach((a, n) => a.classList.toggle("on", n === i));
+    };
+    worries.forEach((b, i) => b.addEventListener("click", () => { auto = false; ask(i); }));
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe($(".worries"));
+    setInterval(() => { if (auto && seen && !reduce && !document.hidden) ask((at + 1) % worries.length); }, 3200);
   }
 
   /* ---------- 교실 사물 ---------- */
@@ -84,20 +98,21 @@
     }, 2800);
   }
 
-  /* ---------- 하루 (고정 화면) ---------- */
-  const dayScreens = $$(".day-sticky .screen"), dayDots = $$(".day-dots span"), daySteps = $$(".day-step");
-  const setDay = i => {
-    daySteps.forEach(s => s.classList.toggle("on", +s.dataset.i === i));
-    dayScreens.forEach(s => s.classList.toggle("on", +s.dataset.i === i));
-    dayDots.forEach(s => s.classList.toggle("on", +s.dataset.i === i));
-  };
+  /* ---------- 선생님의 하루: 시간대별로 내려가면 옆의 화면이 바뀌고, 지나온 고민에 확인 표시가 붙는다 ---------- */
+  const dayScreens = $$(".day-sticky .screen"), daySteps = $$(".day-step"), dayDone = $$(".day-done i");
   if (daySteps.length) {
+    const setDay = i => {
+      daySteps.forEach((s, n) => { s.classList.toggle("on", n === i); s.classList.toggle("past", n <= i); });
+      dayScreens.forEach((s, n) => s.classList.toggle("on", n === i));
+      const done = daySteps.filter((s, n) => n <= i && $(".day-worry", s)).length;
+      dayDone.forEach((s, n) => s.classList.toggle("on", n < done));
+    };
     const dObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) setDay(+en.target.dataset.i); }),
       { rootMargin: "-45% 0px -45% 0px" });
     daySteps.forEach(s => dObs.observe(s));
     setDay(0);
-    // 고정 화면 그림은 미리 불러 둔다 (넘길 때 깜빡임 방지)
-    dayScreens.forEach(s => s.loading = "eager");
+    // 가까이 오면 그림을 미리 불러 둔다 (넘길 때 깜빡임 방지)
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { dayScreens.forEach(s => s.loading = "eager"); o.disconnect(); } }, { rootMargin: "1200px" }).observe($("#day"));
   }
 
   /* ---------- QR 스캔 시연 ---------- */
@@ -112,11 +127,11 @@
       card.src = S.cards[n % S.cards.length];
       card.className = "card"; await wait(60);
       card.classList.add("in"); await wait(800);
-      card.classList.add("up"); scanner.classList.add("beam"); await wait(380);
+      card.classList.add("up"); scanner.classList.add("beam"); await wait(640);
       led.classList.add("hit");
       toast.textContent = S.toast.replace("{n}", name); toast.classList.add("show");
       const row = document.createElement("div"); row.textContent = `${time()}  ✓ ${name} · ${S.item}`;
-      log.prepend(row); while (log.children.length > 3) log.lastChild.remove();
+      log.prepend(row); while (log.children.length > 2) log.lastChild.remove();
       await wait(320); led.classList.remove("hit"); scanner.classList.remove("beam");
       await wait(900);
       card.classList.remove("up"); card.classList.add("out"); toast.classList.remove("show");
@@ -132,20 +147,18 @@
     if (reduce) { card.classList.add("in"); }
   }
 
-  /* ---------- 운영 단계: 앱의 계단과 같은 걸음. 피스가 한 칸씩 오르내리고, 디딘 만큼만 색이 퍼진다 ---------- */
+  /* ---------- 운영 단계: 앱의 계단과 같은 걸음. 다 오른 모습에서 시작하고, 고른 단으로 피스가 걸어간다 ---------- */
   const box = $("#stairs");
   if (box) {
-    const steps = $$(".stair", box), man = $("#climber"), shade = $("#shade"), details = $$(".stage-detail");
+    const steps = $$(".stair", box), man = $("#climber"), details = $$(".stage-detail");
     const SQUAT = 90, JUMP = 340, LAND = 100; // 웅크림 · 뛰기 · 디딤 (밀리초)
-    let at = 0, goal = 0, walking = false, auto = true;
+    let at = steps.length - 1, goal = at, walking = false;
     // 단마다 피스가 서는 자리: 가운데 x, 발이 닿는 높이(계단 바닥에서부터)
     const spot = i => ({ x: steps[i].offsetLeft + steps[i].offsetWidth / 2, y: steps[i].offsetHeight });
     // h: 뛴 높이 0~1, q: 눌린 정도(웅크림·디딤)
-    const put = (x, y, h = 0, q = 0, floor = y) => {
+    const put = (x, y, h = 0, q = 0) => {
       const w = man.offsetWidth, H = box.clientHeight;
       man.style.transform = `translate(${(x - w / 2).toFixed(2)}px,${(H - y - w + 1).toFixed(2)}px) scale(${((1 - .07 * h) * (1 + .8 * q)).toFixed(3)},${((1 + .09 * h) * (1 - q)).toFixed(3)})`;
-      shade.style.transform = `translate(${(x - shade.offsetWidth / 2).toFixed(2)}px,${(H - floor - shade.offsetHeight / 2).toFixed(2)}px)`;
-      shade.style.opacity = Math.max(0, 1 - 1.7 * h).toFixed(3);
     };
     const run = (ms, fn) => new Promise(done => {
       if (reduce) { fn(1); done(); return; }
@@ -156,24 +169,15 @@
       };
       requestAnimationFrame(step);
     });
-    // 색은 단의 위쪽 가운데에서 동그랗게 퍼진다
-    const fill = (i, on, ms, easing) => {
-      const el = steps[i], ink = $("i", el), r = Math.ceil(Math.hypot(el.offsetWidth / 2, el.offsetHeight)) + 1;
-      el.classList.toggle("lit", on);
-      ink.style.transition = reduce || !ms ? "none" : `clip-path ${ms}ms ${easing}`;
-      ink.style.clipPath = `circle(${on ? r : 0}px at 50% 0)`;
-    };
-    const stand = () => { const s = spot(at); put(s.x, s.y); steps.forEach((_, i) => fill(i, i <= at)); };
+    const stand = () => { const s = spot(at); put(s.x, s.y); };
     const walk = async () => {
       if (walking) return;
       walking = true;
       while (at !== goal) {
         const up = goal > at, next = at + (up ? 1 : -1), a = spot(at), b = spot(next), rise = steps[1].offsetHeight - steps[0].offsetHeight;
         await run(SQUAT, p => put(a.x, a.y, 0, .16 * p));
-        if (!up) fill(at, false, JUMP, "ease-in");
-        await run(JUMP, p => { const h = 4 * p * (1 - p); put(a.x + (b.x - a.x) * p, a.y + (b.y - a.y) * p + rise * .9 * h, h, 0, p < .5 ? a.y : b.y); });
+        await run(JUMP, p => { const h = 4 * p * (1 - p); put(a.x + (b.x - a.x) * p, a.y + (b.y - a.y) * p + rise * .9 * h, h); });
         at = next;
-        if (up) fill(at, true, 420, "ease-out");
         await run(LAND, p => put(b.x, b.y, 0, .2 * Math.sin(Math.PI * p)));
       }
       walking = false;
@@ -184,18 +188,9 @@
       details.forEach((d, n) => d.classList.toggle("open", n === i));
       walk();
     };
-    steps.forEach((s, i) => s.addEventListener("click", () => { auto = false; go(i); }));
+    steps.forEach((s, i) => s.addEventListener("click", () => go(i)));
     stand();
     new ResizeObserver(() => { if (!walking) stand(); }).observe(box);
-    // 처음 보일 때 한 번만 끝까지 천천히 오른다. 누르면 멈춘다
-    if (!reduce) {
-      let seen = false;
-      new IntersectionObserver(es => { seen = es[0].isIntersecting; }, { threshold: .6 }).observe(box);
-      const timer = setInterval(() => {
-        if (!auto || goal === steps.length - 1) { clearInterval(timer); return; }
-        if (seen && !document.hidden) go(goal + 1);
-      }, 3600);
-    }
   }
 
   /* ---------- 피스 캐릭터 ---------- */
