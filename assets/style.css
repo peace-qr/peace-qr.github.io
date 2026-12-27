@@ -314,6 +314,8 @@ a.btn-store:hover{transform:scale(1.035)}
 .sets span{display:block;font-size:15px;color:var(--ink2);line-height:1.5}
 .way .tip{font-size:14px;color:var(--ink2);margin-top:18px}
 .way .btn-ghost{margin-top:22px}
+.way p.aff{margin-top:12px;font-size:12px;line-height:1.6;color:var(--ink2)}
+.aff b{display:inline-block;margin-right:7px;padding:1px 7px;border:1px solid var(--line);border-radius:6px;font-size:11px;font-weight:600}
 
 /* ---------- faq ---------- */
 .faq{max-width:800px;margin:auto}
