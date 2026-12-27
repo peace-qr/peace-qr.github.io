@@ -10,19 +10,9 @@
     if (new Date() >= new Date(y, m - 1, d)) el.textContent = el.dataset.live;
   });
 
-  /* ---------- 언어: 처음 온 사람만 브라우저 언어로 한 번 안내 ---------- */
+  /* ---------- 언어: 직접 고르면 기억한다(기본 주소가 그 언어로 넘겨 준다) ---------- */
   try {
-    const saved = localStorage.getItem("pq-lang");
     $$(".lang a, .copy a[lang]").forEach(a => a.addEventListener("click", () => localStorage.setItem("pq-lang", a.getAttribute("lang") || a.dataset.lang)));
-    if (!saved && P.lang === "ko" && !/[?&]stay/.test(location.search) && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) {
-      const nav = (navigator.languages || [navigator.language || ""]).map(x => x.toLowerCase());
-      const first = nav[0] || "";
-      if (!first.startsWith("ko")) {
-        localStorage.setItem("pq-lang", first.startsWith("ja") ? "ja" : "en");
-        location.replace(first.startsWith("ja") ? "ja/" : "en/");
-        return;
-      }
-    }
   } catch (e) {}
 
   /* ---------- 위쪽 메뉴 ---------- */
