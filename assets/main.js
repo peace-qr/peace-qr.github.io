@@ -4,6 +4,12 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- 스토어 버튼: 출시일이 되면 「사전 주문」을 「받기」로 ---------- */
+  $$("[data-release]").forEach(el => {
+    const [y, m, d] = el.dataset.release.split("-").map(Number);
+    if (new Date() >= new Date(y, m - 1, d)) el.textContent = el.dataset.live;
+  });
+
   /* ---------- 언어: 처음 온 사람만 브라우저 언어로 한 번 안내 ---------- */
   try {
     const saved = localStorage.getItem("pq-lang");
