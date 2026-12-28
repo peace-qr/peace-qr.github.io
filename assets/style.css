@@ -315,8 +315,6 @@ a.btn-store:hover{transform:scale(1.035)}
 .way .tip{font-size:14px;color:var(--ink2);margin-top:18px}
 .way .btn-ghost{margin-top:22px}
 .way p.way-more{margin-top:14px;font-size:15px}
-.way p.aff{margin-top:12px;font-size:12px;line-height:1.6;color:var(--ink2)}
-.aff b{display:inline-block;margin-right:7px;padding:1px 7px;border:1px solid var(--line);border-radius:6px;font-size:11px;font-weight:600}
 
 /* ---------- faq ---------- */
 .faq{max-width:800px;margin:auto}
@@ -358,7 +356,7 @@ a.btn-store:hover{transform:scale(1.035)}
 .codes ol{list-style:none;margin:0;padding:0}.codes h3{margin-top:0}.code[hidden],.code-nav[hidden]{display:none}.code+.code{margin-top:60px}.codes.one .code{margin-top:0}.code p{min-height:3.5em}
 .code-box{display:grid;place-items:center;height:210px}.code-box .qr{width:203px;height:203px}.code-box .bar{width:min(100%,426px);height:100px}
 .code-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.code-nav span{color:var(--ink2);font-size:14px}.code-nav button{font-family:inherit;color:inherit;cursor:pointer;min-width:96px;justify-content:center}.code-nav button:disabled{opacity:.35;cursor:default}
-.doc p.aff{margin-top:12px;font-size:12px;line-height:1.6;color:var(--ink2)}.guide-buy{margin-top:28px}
+.guide-buy{margin-top:28px}
 
 /* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform 1s var(--ease)}
