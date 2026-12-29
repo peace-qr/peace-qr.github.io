@@ -175,8 +175,6 @@ a.btn-store:hover{transform:scale(1.035)}
 .stage-detail{display:none}
 .stage-detail.open{display:block;animation:fadeup .5s var(--ease)}
 .stage-detail h3{font-size:25px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:12px}
-.stage-detail .pro{font-size:12px;font-weight:700;background:var(--red);color:#fff;border-radius:6px;padding:4px 7px;letter-spacing:0;line-height:1}
-.stage-detail .pro.free{background:#ecebe6;color:var(--ink)}
 .stage-detail p{font-size:17px;line-height:1.7;color:#3a3a3c}
 /* 기능은 읽기만 하는 목록이다. 누르는 것처럼 보이지 않게 테두리를 두지 않는다 */
 .stage-detail ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 26px;margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
@@ -275,20 +273,9 @@ a.btn-store:hover{transform:scale(1.035)}
 .pv h3{font-size:21px;margin-bottom:8px}
 .pv p{color:var(--ink2);font-size:15px}
 
-/* ---------- pricing ---------- */
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:880px;margin:auto}
-.plan{background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px}
-.plan.pro{--pro:#dc2f25;background:var(--pro);border-color:var(--pro);color:#fff;box-shadow:0 40px 70px -40px rgba(180,30,20,.55)}
-.plan.pro :is(.price,.ic){color:#fff}
-.plan.pro .trial{background:#fff;color:#b5211a}
-.plan-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.plan h3{font-size:30px}
-.price{font-weight:600;color:var(--ink2)}
-.trial{display:inline-block;margin-top:14px;background:color-mix(in srgb,var(--red) 12%,white);color:#c4241b;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px}
-.plan ul{list-style:none;margin-top:24px;display:grid;gap:12px}
-.plan li{display:flex;gap:10px;font-size:16px;align-items:flex-start}
-.plan li .ic{width:20px;height:20px;color:#34c759;margin-top:2px}
-.plan-note{text-align:center;color:var(--ink2);font-size:14px;margin-top:24px}
+/* ---------- maker ---------- */
+.maker{background:#fff;border:1px solid var(--line);border-radius:28px;padding:44px 48px;max-width:680px;margin:auto;display:grid;gap:18px;font-size:19px;line-height:1.85}
+.maker b{font-size:19px;margin-top:8px}
 
 /* ---------- start ---------- */
 .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -361,7 +348,7 @@ a.btn-store:hover{transform:scale(1.035)}
 /* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform 1s var(--ease)}
 .reveal.in{opacity:1;transform:none}
-.feats .reveal:nth-child(3n+2),.pvs .reveal:nth-child(2),.steps .reveal:nth-child(2),.plans .reveal:nth-child(2){transition-delay:.08s}
+.feats .reveal:nth-child(3n+2),.pvs .reveal:nth-child(2),.steps .reveal:nth-child(2){transition-delay:.08s}
 .feats .reveal:nth-child(3n),.pvs .reveal:nth-child(3),.steps .reveal:nth-child(3){transition-delay:.16s}
 .steps .reveal:nth-child(4){transition-delay:.24s}
 
@@ -406,7 +393,8 @@ a.btn-store:hover{transform:scale(1.035)}
   .nav-get{display:none}
   .sec{padding-top:88px}
   .hero{padding-top:110px}
-  .steps,.feats,.pvs,.plans,.marks{grid-template-columns:1fr}
+  .steps,.feats,.pvs,.marks{grid-template-columns:1fr}
+  .maker{padding:28px 24px;font-size:17px}
   .worries{gap:10px;justify-content:flex-start}.worry{padding:12px 18px}
   .way{grid-template-columns:1fr;padding:30px 22px}.ways-plus{margin:0 22px}
   .stage-details{padding:26px 22px;border-radius:26px}
