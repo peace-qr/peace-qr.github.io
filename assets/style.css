@@ -274,8 +274,8 @@ a.btn-store:hover{transform:scale(1.035)}
 .pv p{color:var(--ink2);font-size:15px}
 
 /* ---------- maker ---------- */
-.maker{background:#fff;border:1px solid var(--line);border-radius:28px;padding:44px 48px;max-width:680px;margin:auto;display:grid;gap:18px;font-size:19px;line-height:1.85}
-.maker b{font-size:19px;margin-top:8px}
+.maker{text-align:center;text-wrap:balance;font-size:21px;line-height:2;display:grid;gap:26px;margin-top:-20px}
+.maker small{font-size:15px;color:var(--ink2);margin-top:10px}
 
 /* ---------- start ---------- */
 .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -394,7 +394,7 @@ a.btn-store:hover{transform:scale(1.035)}
   .sec{padding-top:88px}
   .hero{padding-top:110px}
   .steps,.feats,.pvs,.marks{grid-template-columns:1fr}
-  .maker{padding:28px 24px;font-size:17px}
+  .maker{font-size:17px;margin-top:-28px}
   .worries{gap:10px;justify-content:flex-start}.worry{padding:12px 18px}
   .way{grid-template-columns:1fr;padding:30px 22px}.ways-plus{margin:0 22px}
   .stage-details{padding:26px 22px;border-radius:26px}
